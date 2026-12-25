@@ -1,0 +1,37 @@
+# Environment & secrets (never commit real credentials)
+.env
+.env.*
+!.env.example
+
+# Node.js / NestJS
+node_modules/
+dist/
+coverage/
+npm-debug.log*
+yarn-error.log*
+
+# Flutter / Dart
+.dart_tool/
+.packages
+.pub/
+build/
+*.iml
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# Android signing & local SDK paths
+android/key.properties
+*.jks
+*.keystore
+local.properties
+
+# Test / browser verification artifacts
+.playwright-cli/
+playwright-report/
+test-results/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*.log

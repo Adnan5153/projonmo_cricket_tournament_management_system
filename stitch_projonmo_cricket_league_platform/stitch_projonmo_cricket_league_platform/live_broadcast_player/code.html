@@ -1,0 +1,316 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Broadcast Player — PCL</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-green': '#16C784',
+        'primary-dark-green': '#0D9F65',
+        'deep-navy': '#101B2D',
+        'secondary-text': '#8491A5',
+        'success': '#16C784',
+        'warning': '#F5A623',
+        'error': '#F04452',
+        'live': '#F04452',
+        'primary-10': '#002112',
+        'primary-30': '#005233',
+        'primary-40': '#006C45',
+        'primary-95': '#BFFFD8',
+        'secondary-20': '#263144',
+        'secondary-30': '#3C475B',
+        'secondary-40': '#545F74',
+        'secondary-70': '#A1ABC3',
+        'secondary-90': '#D8E3FC',
+        'secondary-95': '#ECF0FF',
+        'error-10': '#410008',
+        'error-30': '#92001F',
+        'error-90': '#FFDAD9',
+        'error-95': '#FFEDEC',
+        'warning-10': '#291800',
+        'warning-90': '#FFDDB4',
+        'light-background': '#F5F7FA',
+        'light-on-background': '#172033',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#172033',
+        'light-surface-container': '#ECF0FF',
+        'light-surface-container-low': '#F5F7FA',
+        'light-surface-container-high': '#D8E3FC',
+        'light-on-surface-variant': '#545F74',
+        'light-primary': '#16C784',
+        'light-on-primary': '#0B1220',
+        'light-primary-container': '#BFFFD8',
+        'light-on-primary-container': '#002112',
+        'light-secondary': '#101B2D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D8E3FC',
+        'light-on-secondary-container': '#101B2D',
+        'light-error-container': '#FFDAD9',
+        'light-on-error-container': '#410008',
+        'light-warning-container': '#FFDDB4',
+        'light-on-warning-container': '#291800',
+        'light-outline': '#8491A5',
+        'light-outline-variant': '#D8E3FC',
+        'dark-background': '#0B1220',
+        'dark-on-background': '#F5F7FA',
+        'dark-surface': '#151F30',
+        'dark-on-surface': '#F5F7FA',
+        'dark-surface-container': '#101B2D',
+        'dark-surface-container-low': '#0B1220',
+        'dark-surface-container-high': '#263144',
+        'dark-on-surface-variant': '#A1ABC3',
+        'dark-primary': '#16C784',
+        'dark-on-primary': '#0B1220',
+        'dark-primary-container': '#005233',
+        'dark-on-primary-container': '#BFFFD8',
+        'dark-secondary': '#263144',
+        'dark-on-secondary': '#F5F7FA',
+        'dark-secondary-container': '#3C475B',
+        'dark-on-secondary-container': '#F5F7FA',
+        'dark-error-container': '#92001F',
+        'dark-on-error-container': '#FFEDEC',
+        'dark-warning-container': '#291800',
+        'dark-on-warning-container': '#FFDDB4',
+        'dark-outline': '#8491A5',
+        'dark-outline-variant': '#263144',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'score': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'stat': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'score-hero': ['36px', { lineHeight: '40px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'score-hero-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'bn-title': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'bn-body': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'stat-tabular': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Detail Header -->
+    <header class="sticky top-0 z-20 bg-light-surface dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-2">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../live-match-center/LiveMatchCenter.html" aria-label="Back to Match Center" class="w-9 h-9 rounded-full border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center text-light-on-surface dark:text-dark-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div>
+          <span data-design-text-token="title-md" class="block font-title text-title-md text-light-on-surface dark:text-dark-on-surface leading-tight">Live Broadcast</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm block text-light-on-surface-variant dark:text-dark-on-surface-variant">PCL Season 4 · Qualifier 1</span>
+        </div>
+      </div>
+
+      <button type="button" onclick="document.documentElement.classList.toggle(&#39;dark&#39;)" aria-label="Toggle dark mode" class="w-9 h-9 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface flex items-center justify-center">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dark_mode</span>
+      </button>
+    </header>
+
+    <main class="flex flex-col gap-gutter-lg">
+      <!-- Embedded Video Player -->
+      <section aria-label="Broadcast video player" class="relative bg-dark-background">
+        <div id="video-frame" class="relative w-full h-56 overflow-hidden">
+          <img src="images/image_1.png" alt="PCL Live Broadcast Stream" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-dark-background/85 via-transparent to-dark-background/40"></div>
+
+          <!-- Top Overlay: Live/Replay Badge & Viewers -->
+          <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+            <span id="stream-badge" data-design-text-token="label-sm" class="font-label text-label-sm inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-dark-error-container text-dark-on-error-container uppercase">
+              <span class="w-1.5 h-1.5 rounded-full bg-live" aria-hidden="true"></span>LIVE
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-0.5 rounded-full bg-dark-background/80 text-dark-on-surface tabular-nums">14.2K watching</span>
+          </div>
+
+          <!-- Bottom Player Controls -->
+          <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <button type="button" aria-label="Pause or play stream" class="w-9 h-9 rounded-full bg-dark-surface/90 text-dark-on-surface flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">pause</span>
+              </button>
+              <button type="button" aria-label="Mute or unmute audio" class="w-9 h-9 rounded-full bg-dark-surface/90 text-dark-on-surface flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">volume_up</span>
+              </button>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface tabular-nums">HD 1080p</span>
+            </div>
+
+            <button type="button" onclick="toggleExpand()" aria-label="Expand video player" class="w-9 h-9 rounded-full bg-dark-surface/90 text-dark-on-surface flex items-center justify-center">
+              <span id="expand-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">fullscreen</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Stream Mode Toggle (Live vs Replay) -->
+        <div class="px-page-margin py-gutter-sm bg-light-surface dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="setStreamMode(&#39;live&#39;, this)" class="mode-btn px-3 py-1.5 rounded-full bg-light-secondary dark:bg-dark-primary text-light-on-secondary dark:text-dark-on-primary font-label text-label-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Live Feed</span>
+            </button>
+            <button type="button" onclick="setStreamMode(&#39;replay&#39;, this)" class="mode-btn px-3 py-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Replay Mode</span>
+            </button>
+          </div>
+          <span id="mode-status" data-design-text-token="label-sm" class="font-label text-label-sm text-primary-40 dark:text-primary-green">Synced to 18.3 ov</span>
+        </div>
+      </section>
+
+      <!-- Current Score Strip -->
+      <section aria-labelledby="sec-live-score" class="px-page-margin">
+        <div class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-2">
+            <h1 id="sec-live-score" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Dhaka Strikers vs Chattogram Royals</h1>
+          </div>
+          <div class="flex items-baseline justify-between gap-2">
+            <span data-design-text-token="score-hero-mobile" class="font-score text-score-hero-mobile text-light-on-surface dark:text-dark-on-surface tabular-nums">164/4</span>
+            <span data-design-text-token="stat-tabular" class="font-stat text-stat-tabular text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">18.3 ov · Target 172</span>
+          </div>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-primary-40 dark:text-primary-green">Need 8 runs off 9 balls · RRR 5.33</span>
+        </div>
+      </section>
+
+      <!-- Match Info & Replay Clips -->
+      <section aria-labelledby="sec-replays" class="px-page-margin flex flex-col gap-gutter-sm">
+        <h2 id="sec-replays" data-design-text-token="title-md" class="font-title text-title-md text-light-on-background dark:text-dark-on-background">Key Moments &amp; Replays</h2>
+        <div class="flex flex-col gap-gutter-sm">
+          <article class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-md bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">replay</span>
+              </div>
+              <div>
+                <h3 data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">18.1 · Tamim Rahman massive six over mid-wicket</h3>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">0:28 · Replay</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">play_circle</span>
+          </article>
+
+          <article class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-md bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">replay</span>
+              </div>
+              <div>
+                <h3 data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">18.2 · Mustafizur yorker bowls Afif Hossain</h3>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">0:34 · Wicket Replay</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">play_circle</span>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Spectator Bottom Navigation -->
+    <nav data-component-id="nav-spectator" data-component-type="tabs" data-component-variant="bottom-nav" aria-label="Spectator navigation" class="fixed bottom-0 left-0 right-0 max-w-md mx-auto z-30 bg-light-surface dark:bg-dark-surface-container border-t border-light-outline-variant dark:border-dark-outline-variant px-2 py-2 flex items-center justify-around">
+      <a href="../spectator-home-dashboard/SpectatorHomeDashboard.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+      </a>
+      <a href="../tournament-matches/TournamentMatches.html" aria-current="page" class="flex flex-col items-center gap-0.5 px-2 py-1 text-primary-40 dark:text-primary-green">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">sports_cricket</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Matches</span>
+      </a>
+      <a href="../tournament-discovery/TournamentDiscovery.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">emoji_events</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Tournaments</span>
+      </a>
+      <a href="#stats" class="flex flex-col items-center gap-0.5 px-2 py-1 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">leaderboard</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Stats</span>
+      </a>
+      <a href="#more" class="flex flex-col items-center gap-0.5 px-2 py-1 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">More</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    function toggleExpand() {
+      const frame = document.getElementById('video-frame');
+      const icon = document.getElementById('expand-icon');
+      const expanded = frame.classList.contains('h-80');
+      frame.classList.toggle('h-56', expanded);
+      frame.classList.toggle('h-80', !expanded);
+      icon.textContent = expanded ? 'fullscreen' : 'fullscreen_exit';
+    }
+    function setStreamMode(mode, btn) {
+      document.querySelectorAll('.mode-btn').forEach(b => {
+        b.className = 'mode-btn px-3 py-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-label text-label-sm';
+      });
+      btn.className = 'mode-btn px-3 py-1.5 rounded-full bg-light-secondary dark:bg-dark-primary text-light-on-secondary dark:text-dark-on-primary font-label text-label-sm';
+      const badge = document.getElementById('stream-badge');
+      const status = document.getElementById('mode-status');
+      if (mode === 'replay') {
+        badge.textContent = 'REPLAY';
+        badge.className = 'font-label text-label-sm inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-dark-surface-container-high text-dark-on-surface uppercase';
+        status.textContent = 'Match 11 Full Replay';
+      } else {
+        badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-dark-on-surface" aria-hidden="true"></span>LIVE';
+        badge.className = 'font-label text-label-sm inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-live text-dark-on-surface uppercase';
+        status.textContent = 'Synced to 18.3 ov';
+      }
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,372 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spectator Home Dashboard — PCL</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-green': '#16C784',
+        'primary-dark-green': '#0D9F65',
+        'deep-navy': '#101B2D',
+        'secondary-text': '#8491A5',
+        'success': '#16C784',
+        'warning': '#F5A623',
+        'error': '#F04452',
+        'live': '#F04452',
+        'primary-10': '#002112',
+        'primary-30': '#005233',
+        'primary-40': '#006C45',
+        'primary-95': '#BFFFD8',
+        'secondary-20': '#263144',
+        'secondary-30': '#3C475B',
+        'secondary-40': '#545F74',
+        'secondary-70': '#A1ABC3',
+        'secondary-90': '#D8E3FC',
+        'secondary-95': '#ECF0FF',
+        'error-10': '#410008',
+        'error-30': '#92001F',
+        'error-90': '#FFDAD9',
+        'error-95': '#FFEDEC',
+        'warning-10': '#291800',
+        'warning-90': '#FFDDB4',
+        'light-background': '#F5F7FA',
+        'light-on-background': '#172033',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#172033',
+        'light-surface-container': '#ECF0FF',
+        'light-surface-container-low': '#F5F7FA',
+        'light-surface-container-high': '#D8E3FC',
+        'light-on-surface-variant': '#545F74',
+        'light-primary': '#16C784',
+        'light-on-primary': '#0B1220',
+        'light-primary-container': '#BFFFD8',
+        'light-on-primary-container': '#002112',
+        'light-secondary': '#101B2D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D8E3FC',
+        'light-on-secondary-container': '#101B2D',
+        'light-error-container': '#FFDAD9',
+        'light-on-error-container': '#410008',
+        'light-warning-container': '#FFDDB4',
+        'light-on-warning-container': '#291800',
+        'light-outline': '#8491A5',
+        'light-outline-variant': '#D8E3FC',
+        'dark-background': '#0B1220',
+        'dark-on-background': '#F5F7FA',
+        'dark-surface': '#151F30',
+        'dark-on-surface': '#F5F7FA',
+        'dark-surface-container': '#101B2D',
+        'dark-surface-container-low': '#0B1220',
+        'dark-surface-container-high': '#263144',
+        'dark-on-surface-variant': '#A1ABC3',
+        'dark-primary': '#16C784',
+        'dark-on-primary': '#0B1220',
+        'dark-primary-container': '#005233',
+        'dark-on-primary-container': '#BFFFD8',
+        'dark-secondary': '#263144',
+        'dark-on-secondary': '#F5F7FA',
+        'dark-secondary-container': '#3C475B',
+        'dark-on-secondary-container': '#F5F7FA',
+        'dark-error-container': '#92001F',
+        'dark-on-error-container': '#FFEDEC',
+        'dark-warning-container': '#291800',
+        'dark-on-warning-container': '#FFDDB4',
+        'dark-outline': '#8491A5',
+        'dark-outline-variant': '#263144',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'score': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'stat': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'score-hero': ['36px', { lineHeight: '40px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'score-hero-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'bn-title': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'bn-body': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'stat-tabular': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Shared Spectator Top App Bar -->
+    <header class="sticky top-0 z-20 bg-light-surface dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant px-page-margin py-gutter-md flex items-center justify-between">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-8 h-8 rounded-md bg-light-secondary dark:bg-dark-surface flex items-center justify-center border border-light-outline-variant dark:border-dark-outline-variant">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2L4 5.5V11.5C4 16.8 7.4 21.6 12 23C16.6 21.6 20 16.8 20 11.5V5.5L12 2Z" fill="#16C784"></path>
+            <rect x="8.5" y="7" width="1.6" height="9" rx="0.8" fill="#0B1220"></rect>
+            <rect x="11.2" y="7" width="1.6" height="9" rx="0.8" fill="#0B1220"></rect>
+            <rect x="13.9" y="7" width="1.6" height="9" rx="0.8" fill="#0B1220"></rect>
+            <rect x="8" y="6.2" width="8" height="1.4" rx="0.7" fill="#0B1220"></rect>
+          </svg>
+        </div>
+        <div>
+          <span data-design-text-token="title-md" class="block font-headline text-title-md text-light-on-surface dark:text-dark-on-surface leading-tight">PCL</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm block text-light-on-surface-variant dark:text-dark-on-surface-variant">Projonmo Cricket League</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-xs">
+        <button id="lang-btn" type="button" onclick="toggleLang()" class="min-h-[36px] px-2.5 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-label text-label-sm ">
+          <span data-design-text-token="label-sm" id="lang-text">EN</span>
+        </button>
+        <button type="button" onclick="document.documentElement.classList.toggle(&#39;dark&#39;)" aria-label="Toggle dark mode" class="w-9 h-9 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dark_mode</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex flex-col gap-section px-page-margin pt-gutter-lg">
+
+      <!-- Tournament Discovery Strip -->
+      <section aria-labelledby="sec-discover">
+        <div class="flex items-center justify-between mb-gutter-sm">
+          <h2 id="sec-discover" data-design-text-token="title-md" class="font-title text-title-md text-light-on-background dark:text-dark-on-background">Active Tournaments</h2>
+          <a href="../tournament-discovery/TournamentDiscovery.html" data-design-text-token="label-md" class="font-label text-label-md text-primary-40 dark:text-primary-green">Explore all</a>
+        </div>
+        <div class="flex gap-gutter-sm overflow-x-auto pb-1">
+          <a href="../tournament-overview/TournamentOverview.html" class="shrink-0 px-3.5 py-2 rounded-full bg-light-secondary dark:bg-dark-primary text-light-on-secondary dark:text-dark-on-primary font-label text-label-md">
+            <span data-design-text-token="label-md" class="font-label text-label-md">PCL Season 4</span>
+          </a>
+          <a href="../tournament-discovery/TournamentDiscovery.html" class="shrink-0 px-3.5 py-2 rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Dhaka Premier T20</span>
+          </a>
+          <a href="../tournament-discovery/TournamentDiscovery.html" class="shrink-0 px-3.5 py-2 rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Sylhet Super Cup</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Featured Live Match & Broadcast Indicator -->
+      <section aria-labelledby="sec-live">
+        <div class="flex items-center justify-between mb-gutter-sm">
+          <h2 id="sec-live" data-design-text-token="title-md" class="font-title text-title-md text-light-on-background dark:text-dark-on-background">Featured Live Match</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container uppercase">
+            <span class="w-1.5 h-1.5 rounded-full bg-live" aria-hidden="true"></span>LIVE
+          </span>
+        </div>
+
+        <!-- COMPONENT: card-live-scoreboard -->
+        <article data-component-id="card-live-scoreboard" data-component-type="card" data-component-variant="elevated" class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-2">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">PCL Season 4 · Qualifier 1 · Mirpur</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">live_tv</span>
+              <span>Live Stream</span>
+            </span>
+          </header>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-full bg-light-secondary dark:bg-dark-surface-container-high text-light-on-secondary dark:text-dark-on-surface flex items-center justify-center font-label text-label-sm ">DHS</div>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Dhaka Strikers</span>
+              </div>
+              <div class="text-right">
+                <span data-design-text-token="headline-md" class="font-score text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums">164/4</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums ml-1">(18.3)</span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface flex items-center justify-center font-label text-label-sm ">CGR</div>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Chattogram Royals</span>
+              </div>
+              <span data-design-text-token="stat-tabular" class="font-stat text-stat-tabular text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">171/7 (20.0)</span>
+            </div>
+          </div>
+
+          <div class="pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-2">
+            <span data-design-text-token="label-md" class="text-primary-40 dark:text-primary-green font-label text-label-md">Need 8 runs off 9 balls · RRR 5.33</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant font-stat tabular-nums">1 · 4 · 0 · 6 · W · 2</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Upcoming Fixtures -->
+      <section aria-labelledby="sec-upcoming">
+        <div class="flex items-center justify-between mb-gutter-sm">
+          <h2 id="sec-upcoming" data-design-text-token="title-md" class="font-title text-title-md text-light-on-background dark:text-dark-on-background">Upcoming Fixtures</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Next 48h</span>
+        </div>
+        <div class="grid grid-cols-1 gap-gutter-sm">
+          <article class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex items-center justify-between">
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Today · 19:30 · Sylhet Stadium</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface mt-0.5">Sylhet Falcons vs Rajshahi Kings</h3>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">T20</span>
+          </article>
+
+          <article class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex items-center justify-between">
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Tomorrow · 14:00 · Chattogram</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface mt-0.5">Khulna Tigers vs Barishal Bulls</h3>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">T20</span>
+          </article>
+        </div>
+      </section>
+
+      <!-- Recent Results -->
+      <section aria-labelledby="sec-results">
+        <h2 id="sec-results" data-design-text-token="title-md" class="font-title text-title-md text-light-on-background dark:text-dark-on-background mb-gutter-sm">Recent Results</h2>
+        <article class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">PCL Season 4 · Match 11</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container uppercase">COMPLETED</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Cumilla Warriors</span>
+            <span data-design-text-token="stat-tabular" class="font-stat text-stat-tabular text-light-on-surface dark:text-dark-on-surface tabular-nums">188/5 (20.0)</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="body-md" class="text-light-on-surface-variant dark:text-dark-on-surface-variant">Rangpur Riders</span>
+            <span data-design-text-token="stat-tabular" class="font-stat text-stat-tabular text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">169/8 (20.0)</span>
+          </div>
+          <p data-design-text-token="label-md" class="font-label text-label-md text-primary-40 dark:text-primary-green pt-1">Cumilla Warriors won by 19 runs · Replay available</p>
+        </article>
+      </section>
+
+      <!-- Top-Performing Players -->
+      <section aria-labelledby="sec-players">
+        <h2 id="sec-players" data-design-text-token="title-md" class="font-title text-title-md text-light-on-background dark:text-dark-on-background mb-gutter-sm">Top Performers</h2>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <!-- COMPONENT: card-player -->
+          <article data-component-id="card-player" data-component-type="card" data-component-variant="outlined" class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-40 dark:text-primary-green uppercase">Most Runs</span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Tamim Rahman</h3>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Dhaka Strikers</span>
+            <span data-design-text-token="headline-md" class="font-score text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums mt-1">342 <span class="text-label-sm  font-normal text-light-on-surface-variant dark:text-dark-on-surface-variant">SR 148.6</span></span>
+          </article>
+
+          <article data-component-id="card-player-2" data-component-type="card" data-component-variant="outlined" class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-40 dark:text-primary-green uppercase">Most Wickets</span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Taskin Ahmed</h3>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Chattogram Royals</span>
+            <span data-design-text-token="headline-md" class="font-score text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums mt-1">16 <span class="text-label-sm  font-normal text-light-on-surface-variant dark:text-dark-on-surface-variant">Econ 6.42</span></span>
+          </article>
+        </div>
+      </section>
+
+      <!-- Announcements -->
+      <section aria-labelledby="sec-announcements">
+        <h2 id="sec-announcements" data-design-text-token="title-md" class="font-title text-title-md text-light-on-background dark:text-dark-on-background mb-gutter-sm">Announcements</h2>
+        <!-- COMPONENT: alert-info -->
+        <div role="status" data-component-id="alert-info" data-component-type="alert" data-component-variant="info" class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex items-start gap-3">
+          <span class="material-symbols-outlined text-primary-40 dark:text-primary-green text-[20px]" aria-hidden="true">campaign</span>
+          <div>
+            <p id="ann-en" data-design-text-token="body-md" class="text-light-on-surface dark:text-dark-on-surface">PCL Season 4 Final is scheduled for Dec 30 at 18:30 BST. Gates open 2 hours prior.</p>
+            <p id="ann-bn" hidden data-design-text-token="bn-body" class="text-bn-body text-light-on-surface dark:text-dark-on-surface" style="font-family: &#39;Noto Sans Bengali&#39;, sans-serif;">পিসিএল সিজন ৪ ফাইনাল ৩০ ডিসেম্বর সন্ধ্যা ৬:৩০ মিনিটে অনুষ্ঠিত হবে।</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Spectator Bottom Navigation -->
+    <!-- COMPONENT: nav-spectator -->
+    <nav data-component-id="nav-spectator" data-component-type="tabs" data-component-variant="bottom-nav" aria-label="Spectator navigation" class="fixed bottom-0 left-0 right-0 max-w-md mx-auto z-30 bg-light-surface dark:bg-dark-surface-container border-t border-light-outline-variant dark:border-dark-outline-variant px-2 py-2 flex items-center justify-around">
+      <a href="SpectatorHomeDashboard.html" aria-current="page" class="flex flex-col items-center gap-0.5 px-2 py-1 text-primary-40 dark:text-primary-green">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+      </a>
+      <a href="#matches" class="flex flex-col items-center gap-0.5 px-2 py-1 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">sports_cricket</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Matches</span>
+      </a>
+      <a href="../tournament-discovery/TournamentDiscovery.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">emoji_events</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Tournaments</span>
+      </a>
+      <a href="#stats" class="flex flex-col items-center gap-0.5 px-2 py-1 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">leaderboard</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Stats</span>
+      </a>
+      <a href="#more" class="flex flex-col items-center gap-0.5 px-2 py-1 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">More</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    function toggleLang() {
+      const en = document.getElementById('ann-en');
+      const bn = document.getElementById('ann-bn');
+      const lbl = document.getElementById('lang-text');
+      const isEn = !en.hasAttribute('hidden');
+      if (isEn) {
+        en.setAttribute('hidden', '');
+        bn.removeAttribute('hidden');
+        lbl.textContent = 'বাং';
+      } else {
+        bn.setAttribute('hidden', '');
+        en.removeAttribute('hidden');
+        lbl.textContent = 'EN';
+      }
+    }
+  </script>
+
+
+</body></html>

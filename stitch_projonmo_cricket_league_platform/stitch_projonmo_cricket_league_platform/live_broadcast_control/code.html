@@ -1,0 +1,306 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Broadcast Control — PCL Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-green': '#16C784',
+        'primary-dark-green': '#0D9F65',
+        'deep-navy': '#101B2D',
+        'secondary-text': '#8491A5',
+        'success': '#16C784',
+        'warning': '#F5A623',
+        'error': '#F04452',
+        'live': '#F04452',
+        'primary-10': '#002112',
+        'primary-30': '#005233',
+        'primary-40': '#006C45',
+        'primary-95': '#BFFFD8',
+        'secondary-20': '#263144',
+        'secondary-30': '#3C475B',
+        'secondary-40': '#545F74',
+        'secondary-70': '#A1ABC3',
+        'secondary-90': '#D8E3FC',
+        'secondary-95': '#ECF0FF',
+        'error-10': '#410008',
+        'error-30': '#92001F',
+        'error-90': '#FFDAD9',
+        'error-95': '#FFEDEC',
+        'warning-10': '#291800',
+        'warning-90': '#FFDDB4',
+        'light-background': '#F5F7FA',
+        'light-on-background': '#172033',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#172033',
+        'light-surface-container': '#ECF0FF',
+        'light-surface-container-low': '#F5F7FA',
+        'light-surface-container-high': '#D8E3FC',
+        'light-on-surface-variant': '#545F74',
+        'light-primary': '#16C784',
+        'light-on-primary': '#0B1220',
+        'light-primary-container': '#BFFFD8',
+        'light-on-primary-container': '#002112',
+        'light-secondary': '#101B2D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D8E3FC',
+        'light-on-secondary-container': '#101B2D',
+        'light-error-container': '#FFDAD9',
+        'light-on-error-container': '#410008',
+        'light-warning-container': '#FFDDB4',
+        'light-on-warning-container': '#291800',
+        'light-outline': '#8491A5',
+        'light-outline-variant': '#D8E3FC',
+        'dark-background': '#0B1220',
+        'dark-on-background': '#F5F7FA',
+        'dark-surface': '#151F30',
+        'dark-on-surface': '#F5F7FA',
+        'dark-surface-container': '#101B2D',
+        'dark-surface-container-low': '#0B1220',
+        'dark-surface-container-high': '#263144',
+        'dark-on-surface-variant': '#A1ABC3',
+        'dark-primary': '#16C784',
+        'dark-on-primary': '#0B1220',
+        'dark-primary-container': '#005233',
+        'dark-on-primary-container': '#BFFFD8',
+        'dark-secondary': '#263144',
+        'dark-on-secondary': '#F5F7FA',
+        'dark-secondary-container': '#3C475B',
+        'dark-on-secondary-container': '#F5F7FA',
+        'dark-error-container': '#92001F',
+        'dark-on-error-container': '#FFEDEC',
+        'dark-warning-container': '#291800',
+        'dark-on-warning-container': '#FFDDB4',
+        'dark-outline': '#8491A5',
+        'dark-outline-variant': '#263144',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'score': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'stat': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'score-hero': ['36px', { lineHeight: '40px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'score-hero-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'bn-title': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'bn-body': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'stat-tabular': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col pb-8" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-20 bg-light-surface dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant px-page-margin py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <a href="../admin-live-scoring/AdminLiveScoring.html" aria-label="Back to Live Scoring" class="w-9 h-9 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="min-w-0">
+          <h1 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface truncate">Broadcast Control</h1>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block truncate">M14 · DS vs CR</span>
+        </div>
+      </div>
+
+      <!-- Network Status Pill -->
+      <div class="px-2.5 py-1 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center gap-1 shrink-0">
+        <span class="material-symbols-outlined text-[15px]" aria-hidden="true">wifi</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">4.8 Mbps</span>
+      </div>
+    </header>
+
+    <main class="flex flex-col gap-gutter-md px-page-margin pt-gutter-md">
+
+      <!-- Camera Preview Frame -->
+      <section aria-label="Camera preview" class="relative rounded-lg overflow-hidden bg-light-secondary border border-light-outline-variant dark:border-dark-outline-variant aspect-video">
+        <img src="images/image_1.png" alt="Live stadium camera preview" class="w-full h-full object-cover">
+
+        <!-- Top Overlay Bar -->
+        <div class="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2">
+          <span id="live-pill" class="px-2.5 py-1 rounded-full bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container font-label text-label-sm uppercase flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-light-on-error-container dark:bg-dark-on-error-container" aria-hidden="true"></span>
+            <span>On Air</span>
+          </span>
+
+          <div class="flex items-center gap-1.5">
+            <span class="px-2.5 py-1 rounded-full bg-light-secondary text-light-on-secondary font-stat text-label-sm tabular-nums flex items-center gap-1">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">visibility</span>
+              <span>1,284</span>
+            </span>
+            <span class="px-2.5 py-1 rounded-full bg-light-secondary text-light-on-secondary font-stat text-label-sm tabular-nums">01:42:18</span>
+          </div>
+        </div>
+
+        <!-- Bottom Score & Camera Overlay -->
+        <div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2">
+          <div class="px-3 py-1.5 rounded-md bg-light-secondary text-light-on-secondary">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-green block">DS 148/4 (16.4)</span>
+          </div>
+          <span id="cam-label" class="px-2.5 py-1 rounded-md bg-light-secondary text-light-on-secondary font-label text-label-sm">Rear · 1080p</span>
+        </div>
+      </section>
+
+      <!-- Live Telemetry Row -->
+      <section aria-label="Broadcast metrics" class="grid grid-cols-3 gap-gutter-xs">
+        <div class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-sm text-center">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block">Viewers</span>
+          <span data-design-text-token="title-md" class="font-stat text-title-md text-light-on-surface dark:text-dark-on-surface tabular-nums">1,284</span>
+        </div>
+        <div class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-sm text-center">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block">Duration</span>
+          <span data-design-text-token="title-md" class="font-stat text-title-md text-light-on-surface dark:text-dark-on-surface tabular-nums">1h 42m</span>
+        </div>
+        <div class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-sm text-center">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block">Network</span>
+          <span data-design-text-token="title-md" class="font-stat text-title-md text-primary-40 dark:text-primary-green">Good</span>
+        </div>
+      </section>
+
+      <!-- Camera & Mic Hardware Controls -->
+      <section aria-label="Camera and microphone controls" class="grid grid-cols-3 gap-gutter-sm">
+        <button type="button" onclick="switchCamera()" class="h-16 rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface flex flex-col items-center justify-center gap-1">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">cameraswitch</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Flip Cam</span>
+        </button>
+        <button type="button" id="cam-toggle" onclick="toggleCam()" class="h-16 rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface flex flex-col items-center justify-center gap-1">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">videocam</span>
+          <span id="cam-btn-text" data-design-text-token="label-sm" class="font-label text-label-sm">Cam On</span>
+        </button>
+        <button type="button" id="mic-toggle" onclick="toggleAudio()" class="h-16 rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface flex flex-col items-center justify-center gap-1">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">mic</span>
+          <span id="mic-btn-text" data-design-text-token="label-sm" class="font-label text-label-sm">Mic On</span>
+        </button>
+      </section>
+
+      <!-- Broadcast Stream Settings -->
+      <section aria-label="Stream options" class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-lg divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+        <div class="px-gutter-md py-3 flex items-center justify-between gap-2">
+          <div>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface block">Live Score Overlay</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Show score ticker on video stream</span>
+          </div>
+          <input type="checkbox" checked aria-label="Toggle live score overlay" class="rounded border-light-outline dark:border-dark-outline text-primary-green focus:ring-primary-green">
+        </div>
+        <div class="px-gutter-md py-3 flex items-center justify-between gap-2">
+          <div>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface block">Stream Quality</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Adaptive 1080p · 30 fps</span>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-40 dark:text-primary-green">Auto</span>
+        </div>
+      </section>
+
+      <!-- Start / End Broadcast Actions -->
+      <section aria-label="Broadcast power controls" class="flex flex-col gap-gutter-xs">
+        <button type="button" id="broadcast-action-btn" onclick="toggleBroadcast()" class="w-full h-12 rounded-md bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container font-label text-label-lg flex items-center justify-center gap-2">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">stop_circle</span>
+          <span id="broadcast-btn-label">End Broadcast</span>
+        </button>
+
+        <div id="broadcast-status-msg" hidden class="rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant px-3 py-2 text-center">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Stream ended. Recording saved to match archive.</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    let isRear = true;
+    let isLive = true;
+    let camOn = true;
+    let micOn = true;
+
+    function switchCamera() {
+      isRear = !isRear;
+      document.getElementById('cam-label').textContent = isRear ? 'Rear · 1080p' : 'Front · 1080p';
+    }
+    function toggleCam() {
+      camOn = !camOn;
+      document.getElementById('cam-btn-text').textContent = camOn ? 'Cam On' : 'Cam Off';
+    }
+    function toggleAudio() {
+      micOn = !micOn;
+      document.getElementById('mic-btn-text').textContent = micOn ? 'Mic On' : 'Mic Muted';
+    }
+    function toggleBroadcast() {
+      isLive = !isLive;
+      const btn = document.getElementById('broadcast-action-btn');
+      const label = document.getElementById('broadcast-btn-label');
+      const pill = document.getElementById('live-pill');
+      const msg = document.getElementById('broadcast-status-msg');
+      if (isLive) {
+        btn.className = 'w-full h-12 rounded-md bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container font-label text-label-lg flex items-center justify-center gap-2';
+        label.textContent = 'End Broadcast';
+        pill.className = 'px-2.5 py-1 rounded-full bg-error text-light-on-secondary font-label text-label-sm uppercase flex items-center gap-1.5';
+        pill.querySelector('span:last-child').textContent = 'On Air';
+        msg.setAttribute('hidden', '');
+      } else {
+        btn.className = 'w-full h-12 rounded-md bg-primary-green text-dark-background font-label text-label-lg flex items-center justify-center gap-2';
+        label.textContent = 'Start Broadcast';
+        pill.className = 'px-2.5 py-1 rounded-full bg-light-secondary text-secondary-70 font-label text-label-sm uppercase flex items-center gap-1.5';
+        pill.querySelector('span:last-child').textContent = 'Standby';
+        msg.removeAttribute('hidden');
+      }
+    }
+  </script>
+
+
+</body></html>

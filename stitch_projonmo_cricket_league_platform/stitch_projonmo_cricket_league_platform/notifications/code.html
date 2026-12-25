@@ -1,0 +1,341 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications — PCL</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-green': '#16C784',
+        'primary-dark-green': '#0D9F65',
+        'deep-navy': '#101B2D',
+        'secondary-text': '#8491A5',
+        'success': '#16C784',
+        'warning': '#F5A623',
+        'error': '#F04452',
+        'live': '#F04452',
+        'primary-10': '#002112',
+        'primary-30': '#005233',
+        'primary-40': '#006C45',
+        'primary-95': '#BFFFD8',
+        'secondary-20': '#263144',
+        'secondary-30': '#3C475B',
+        'secondary-40': '#545F74',
+        'secondary-70': '#A1ABC3',
+        'secondary-90': '#D8E3FC',
+        'secondary-95': '#ECF0FF',
+        'error-10': '#410008',
+        'error-30': '#92001F',
+        'error-90': '#FFDAD9',
+        'error-95': '#FFEDEC',
+        'warning-10': '#291800',
+        'warning-90': '#FFDDB4',
+        'light-background': '#F5F7FA',
+        'light-on-background': '#172033',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#172033',
+        'light-surface-container': '#ECF0FF',
+        'light-surface-container-low': '#F5F7FA',
+        'light-surface-container-high': '#D8E3FC',
+        'light-on-surface-variant': '#545F74',
+        'light-primary': '#16C784',
+        'light-on-primary': '#0B1220',
+        'light-primary-container': '#BFFFD8',
+        'light-on-primary-container': '#002112',
+        'light-secondary': '#101B2D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D8E3FC',
+        'light-on-secondary-container': '#101B2D',
+        'light-error-container': '#FFDAD9',
+        'light-on-error-container': '#410008',
+        'light-warning-container': '#FFDDB4',
+        'light-on-warning-container': '#291800',
+        'light-outline': '#8491A5',
+        'light-outline-variant': '#D8E3FC',
+        'dark-background': '#0B1220',
+        'dark-on-background': '#F5F7FA',
+        'dark-surface': '#151F30',
+        'dark-on-surface': '#F5F7FA',
+        'dark-surface-container': '#101B2D',
+        'dark-surface-container-low': '#0B1220',
+        'dark-surface-container-high': '#263144',
+        'dark-on-surface-variant': '#A1ABC3',
+        'dark-primary': '#16C784',
+        'dark-on-primary': '#0B1220',
+        'dark-primary-container': '#005233',
+        'dark-on-primary-container': '#BFFFD8',
+        'dark-secondary': '#263144',
+        'dark-on-secondary': '#F5F7FA',
+        'dark-secondary-container': '#3C475B',
+        'dark-on-secondary-container': '#F5F7FA',
+        'dark-error-container': '#92001F',
+        'dark-on-error-container': '#FFEDEC',
+        'dark-warning-container': '#291800',
+        'dark-on-warning-container': '#FFDDB4',
+        'dark-outline': '#8491A5',
+        'dark-outline-variant': '#263144',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'score': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'stat': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'score-hero': ['36px', { lineHeight: '40px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'score-hero-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'bn-title': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'bn-body': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'stat-tabular': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Top App Bar -->
+    <header class="sticky top-0 z-20 bg-light-surface dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-2">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <a href="../more-and-settings/MoreAndSettings.html" aria-label="Back to More and Settings" class="w-9 h-9 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="min-w-0">
+          <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface leading-tight">Notifications</h1>
+          <span data-design-text-token="label-sm" id="unread-summary" class="font-label text-label-sm block text-light-on-surface-variant dark:text-dark-on-surface-variant">3 unread updates</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-xs shrink-0">
+        <button type="button" onclick="markAllRead()" class="min-h-[36px] px-2.5 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-primary-40 dark:text-primary-green font-label text-label-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Mark read</span>
+        </button>
+        <button type="button" onclick="document.documentElement.classList.toggle(&#39;dark&#39;)" aria-label="Toggle dark mode" class="w-9 h-9 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dark_mode</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex flex-col gap-gutter-lg px-page-margin pt-gutter-lg">
+      <!-- Filter Chips -->
+      <section aria-label="Notification filters" class="flex items-center gap-gutter-sm overflow-x-auto pb-1">
+        <button type="button" onclick="filterNotifs(&#39;all&#39;, this)" class="notif-chip shrink-0 px-3.5 py-2 rounded-full bg-light-secondary dark:bg-dark-primary text-light-on-secondary dark:text-dark-on-primary font-label text-label-md">
+          <span data-design-text-token="label-md" class="font-label text-label-md">All (6)</span>
+        </button>
+        <button type="button" onclick="filterNotifs(&#39;live&#39;, this)" class="notif-chip shrink-0 px-3.5 py-2 rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Live Alerts</span>
+        </button>
+        <button type="button" onclick="filterNotifs(&#39;fixtures&#39;, this)" class="notif-chip shrink-0 px-3.5 py-2 rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Fixtures</span>
+        </button>
+        <button type="button" onclick="filterNotifs(&#39;announcements&#39;, this)" class="notif-chip shrink-0 px-3.5 py-2 rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Announcements</span>
+        </button>
+      </section>
+
+      <!-- Notification Feed -->
+      <section aria-label="Notification list" class="flex flex-col gap-gutter-sm">
+
+        <!-- 1. Wicket Notification -->
+        <a href="../live-match-center/LiveMatchCenter.html" data-notif-cat="live" class="notif-card bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex items-start gap-gutter-md">
+          <div class="w-10 h-10 rounded-full bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">sports_cricket</span>
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col gap-1">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container uppercase">Wicket</span>
+                <span class="unread-dot w-2 h-2 rounded-full bg-primary-green" aria-label="Unread"></span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">2m ago</span>
+            </div>
+            <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Liton Das b Mustafizur 38 (24)</p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Dhaka Strikers 148/4 (16.4 ov) vs Chattogram Royals. Tap to open Live Match Center.</p>
+          </div>
+        </a>
+
+        <!-- 2. Match Started -->
+        <a href="../live-match-center/LiveMatchCenter.html" data-notif-cat="live" class="notif-card bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex items-start gap-gutter-md">
+          <div class="w-10 h-10 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">play_circle</span>
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col gap-1">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container uppercase">Match Started</span>
+                <span class="unread-dot w-2 h-2 rounded-full bg-primary-green" aria-label="Unread"></span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">48m ago</span>
+            </div>
+            <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Match 14: Dhaka vs Chattogram is live</p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Dhaka Strikers won the toss and elected to bat first at Sher-e-Bangla Stadium.</p>
+          </div>
+        </a>
+
+        <!-- 3. Match Starting Soon -->
+        <a href="../tournament-matches/TournamentMatches.html" data-notif-cat="fixtures" class="notif-card bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex items-start gap-gutter-md">
+          <div class="w-10 h-10 rounded-full bg-light-warning-container dark:bg-dark-secondary text-light-on-warning-container dark:text-warning flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">schedule</span>
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col gap-1">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-light-warning-container dark:bg-dark-secondary text-light-on-warning-container dark:text-warning uppercase">Starting Soon</span>
+                <span class="unread-dot w-2 h-2 rounded-full bg-primary-green" aria-label="Unread"></span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">1h ago</span>
+            </div>
+            <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Sylhet Falcons vs Khulna Tigers in 25 mins</p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Match 15 toss scheduled for 6:00 PM BST. Playing XI will be announced shortly.</p>
+          </div>
+        </a>
+
+        <!-- 4. Match Completed -->
+        <a href="../full-scorecard/FullScorecard.html" data-notif-cat="live" class="notif-card bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex items-start gap-gutter-md">
+          <div class="w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">emoji_events</span>
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col gap-1">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-40 dark:text-primary-green uppercase">Match Completed</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">3h ago</span>
+            </div>
+            <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Rajshahi Kings won by 6 wickets</p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Chased 172 in 18.5 overs vs Rangpur Riders. View the full scorecard and MVP summary.</p>
+          </div>
+        </a>
+
+        <!-- 5. Upcoming Fixture Reminder -->
+        <a href="../knockout-bracket/KnockoutBracket.html" data-notif-cat="fixtures" class="notif-card bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex items-start gap-gutter-md">
+          <div class="w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">event</span>
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col gap-1">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Fixture Reminder</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Yesterday</span>
+            </div>
+            <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Semi-Final 1 tomorrow at 6:30 PM BST</p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Dhaka Strikers vs Chattogram Royals. Check the knockout bracket for playoff paths.</p>
+          </div>
+        </a>
+
+        <!-- 6. Tournament Announcement -->
+        <a href="../tournament-overview/TournamentOverview.html" data-notif-cat="announcements" class="notif-card bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex items-start gap-gutter-md">
+          <div class="w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">campaign</span>
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col gap-1">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Announcement</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">2d ago</span>
+            </div>
+            <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">PCL Season 4 Playoff &amp; Reserve Day Rules</p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Projonmo Cricket League has published updated weather reserve-day timings for all knockout games.</p>
+          </div>
+        </a>
+
+      </section>
+    </main>
+
+    <!-- Shared Spectator Bottom Navigation -->
+    <nav data-component-id="nav-spectator" data-component-type="tabs" data-component-variant="bottom-nav" aria-label="Spectator navigation" class="fixed bottom-0 left-0 right-0 max-w-md mx-auto z-30 bg-light-surface dark:bg-dark-surface-container border-t border-light-outline-variant dark:border-dark-outline-variant px-2 py-2 flex items-center justify-around">
+      <a href="../spectator-home-dashboard/SpectatorHomeDashboard.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+      </a>
+      <a href="../tournament-matches/TournamentMatches.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">sports_cricket</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Matches</span>
+      </a>
+      <a href="../tournament-discovery/TournamentDiscovery.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">emoji_events</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Tournaments</span>
+      </a>
+      <a href="../tournament-statistics-center/TournamentStatisticsCenter.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">leaderboard</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Stats</span>
+      </a>
+      <a href="../more-and-settings/MoreAndSettings.html" aria-current="page" class="flex flex-col items-center gap-0.5 px-2 py-1 text-primary-40 dark:text-primary-green">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">menu</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">More</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    function filterNotifs(cat, btn) {
+      document.querySelectorAll('.notif-chip').forEach(c => {
+        c.className = 'notif-chip shrink-0 px-3.5 py-2 rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md';
+      });
+      btn.className = 'notif-chip shrink-0 px-3.5 py-2 rounded-full bg-light-secondary dark:bg-dark-primary text-light-on-secondary dark:text-dark-on-primary font-label text-label-md';
+      document.querySelectorAll('[data-notif-cat]').forEach(el => {
+        if (cat === 'all' || el.getAttribute('data-notif-cat') === cat) {
+          el.removeAttribute('hidden');
+        } else {
+          el.setAttribute('hidden', '');
+        }
+      });
+    }
+    function markAllRead() {
+      document.querySelectorAll('.unread-dot').forEach(dot => dot.setAttribute('hidden', ''));
+      document.getElementById('unread-summary').textContent = 'All caught up';
+    }
+  </script>
+
+
+</body></html>

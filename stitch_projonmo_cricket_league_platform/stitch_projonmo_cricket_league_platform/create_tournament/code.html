@@ -1,0 +1,373 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Tournament — PCL Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-green': '#16C784',
+        'primary-dark-green': '#0D9F65',
+        'deep-navy': '#101B2D',
+        'secondary-text': '#8491A5',
+        'success': '#16C784',
+        'warning': '#F5A623',
+        'error': '#F04452',
+        'live': '#F04452',
+        'primary-10': '#002112',
+        'primary-30': '#005233',
+        'primary-40': '#006C45',
+        'primary-95': '#BFFFD8',
+        'secondary-20': '#263144',
+        'secondary-30': '#3C475B',
+        'secondary-40': '#545F74',
+        'secondary-70': '#A1ABC3',
+        'secondary-90': '#D8E3FC',
+        'secondary-95': '#ECF0FF',
+        'error-10': '#410008',
+        'error-30': '#92001F',
+        'error-90': '#FFDAD9',
+        'error-95': '#FFEDEC',
+        'warning-10': '#291800',
+        'warning-90': '#FFDDB4',
+        'light-background': '#F5F7FA',
+        'light-on-background': '#172033',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#172033',
+        'light-surface-container': '#ECF0FF',
+        'light-surface-container-low': '#F5F7FA',
+        'light-surface-container-high': '#D8E3FC',
+        'light-on-surface-variant': '#545F74',
+        'light-primary': '#16C784',
+        'light-on-primary': '#0B1220',
+        'light-primary-container': '#BFFFD8',
+        'light-on-primary-container': '#002112',
+        'light-secondary': '#101B2D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D8E3FC',
+        'light-on-secondary-container': '#101B2D',
+        'light-error-container': '#FFDAD9',
+        'light-on-error-container': '#410008',
+        'light-warning-container': '#FFDDB4',
+        'light-on-warning-container': '#291800',
+        'light-outline': '#8491A5',
+        'light-outline-variant': '#D8E3FC',
+        'dark-background': '#0B1220',
+        'dark-on-background': '#F5F7FA',
+        'dark-surface': '#151F30',
+        'dark-on-surface': '#F5F7FA',
+        'dark-surface-container': '#101B2D',
+        'dark-surface-container-low': '#0B1220',
+        'dark-surface-container-high': '#263144',
+        'dark-on-surface-variant': '#A1ABC3',
+        'dark-primary': '#16C784',
+        'dark-on-primary': '#0B1220',
+        'dark-primary-container': '#005233',
+        'dark-on-primary-container': '#BFFFD8',
+        'dark-secondary': '#263144',
+        'dark-on-secondary': '#F5F7FA',
+        'dark-secondary-container': '#3C475B',
+        'dark-on-secondary-container': '#F5F7FA',
+        'dark-error-container': '#92001F',
+        'dark-on-error-container': '#FFEDEC',
+        'dark-warning-container': '#291800',
+        'dark-on-warning-container': '#FFDDB4',
+        'dark-outline': '#8491A5',
+        'dark-outline-variant': '#263144',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'score': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'stat': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'score-hero': ['36px', { lineHeight: '40px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'score-hero-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'bn-title': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'bn-body': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'stat-tabular': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Top App Bar -->
+    <header class="sticky top-0 z-20 bg-light-surface dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-2">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <a href="../admin-tournament-management/AdminTournamentManagement.html" aria-label="Back to Tournament Management" class="w-9 h-9 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="min-w-0">
+          <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface leading-tight">Create Tournament</h1>
+          <span id="step-subtitle" data-design-text-token="label-sm" class="font-label text-label-sm block text-light-on-surface-variant dark:text-dark-on-surface-variant">Step 1 of 6 · Basic Information</span>
+        </div>
+      </div>
+
+      <button type="button" onclick="document.documentElement.classList.toggle(&#39;dark&#39;)" aria-label="Toggle dark mode" class="w-9 h-9 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dark_mode</span>
+      </button>
+    </header>
+
+    <main class="flex flex-col gap-gutter-lg px-page-margin pt-gutter-lg">
+
+      <!-- 6-Step Progress Bar & Stepper Pills -->
+      <section aria-label="Tournament creation steps" class="flex flex-col gap-gutter-sm">
+        <div class="w-full h-2 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high overflow-hidden">
+          <div id="wizard-progress" class="h-full rounded-full bg-primary-green transition-all" style="width: 16.6%;"></div>
+        </div>
+        <div class="grid grid-cols-6 gap-1">
+          <button type="button" onclick="goStep(1)" data-step-pill="1" class="py-1.5 rounded-sm bg-light-secondary dark:bg-dark-primary text-light-on-secondary dark:text-dark-on-primary font-label text-label-sm">1. Info</button>
+          <button type="button" onclick="goStep(2)" data-step-pill="2" class="py-1.5 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">2. Brand</button>
+          <button type="button" onclick="goStep(3)" data-step-pill="3" class="py-1.5 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">3. Format</button>
+          <button type="button" onclick="goStep(4)" data-step-pill="4" class="py-1.5 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">4. Rules</button>
+          <button type="button" onclick="goStep(5)" data-step-pill="5" class="py-1.5 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">5. Groups</button>
+          <button type="button" onclick="goStep(6)" data-step-pill="6" class="py-1.5 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">6. Review</button>
+        </div>
+      </section>
+
+      <!-- Step 1: Basic Information -->
+      <section data-step-panel="1" class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Step 1: Basic Information</h2>
+        <div class="flex flex-col gap-1.5">
+          <label for="new-t-name" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Tournament Name</label>
+          <input id="new-t-name" type="text" value="PCL Winter T20 Challenge" class="w-full h-11 px-3 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-green">
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <label for="new-t-org" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Organizer Name</label>
+          <input id="new-t-org" type="text" value="Projonmo Sports Org" class="w-full h-11 px-3 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-green">
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="flex flex-col gap-1.5">
+            <label for="new-t-start" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Start Date</label>
+            <input id="new-t-start" type="date" value="2027-01-15" class="w-full h-11 px-3 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-green">
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="new-t-end" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">End Date</label>
+            <input id="new-t-end" type="date" value="2027-02-05" class="w-full h-11 px-3 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-green">
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 2: Branding -->
+      <section data-step-panel="2" hidden class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Step 2: Branding &amp; Media</h2>
+        <div class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Tournament Banner Preview</span>
+          <div class="rounded-md overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant h-32 relative">
+            <img src="images/image_1.png" alt="Tournament Banner Preview" class="w-full h-full object-cover">
+          </div>
+          <label class="mt-1 inline-flex items-center justify-center gap-2 py-2.5 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-md cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Upload Banner (16:9)</span>
+            <input type="file" accept="image/*" class="sr-only">
+          </label>
+        </div>
+        <div class="flex items-center justify-between gap-3 pt-2 border-t border-light-outline-variant dark:border-dark-outline-variant">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-12 h-12 rounded-md bg-light-secondary dark:bg-dark-surface-container flex items-center justify-center border border-light-outline-variant dark:border-dark-outline-variant">
+              <span class="material-symbols-outlined text-[24px] text-primary-green" aria-hidden="true">emoji_events</span>
+            </div>
+            <div>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface block">Tournament Logo</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">PNG or SVG · 512×512</span>
+            </div>
+          </div>
+          <label class="px-3 py-2 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-sm cursor-pointer">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Choose</span>
+            <input type="file" accept="image/*" class="sr-only">
+          </label>
+        </div>
+      </section>
+
+      <!-- Step 3: Format -->
+      <section data-step-panel="3" hidden class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Step 3: Tournament Format</h2>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <label class="p-gutter-md rounded-md border-2 border-primary-green bg-light-primary-container/20 dark:bg-dark-primary-container/20 flex flex-col gap-1 cursor-pointer">
+            <input type="radio" name="fmt" checked class="sr-only">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">T20 League</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">20 overs / side</span>
+          </label>
+          <label class="p-gutter-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-1 cursor-pointer">
+            <input type="radio" name="fmt" class="sr-only">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Custom Overs</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">10–50 overs</span>
+          </label>
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <label for="new-t-stage" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Competition Structure</label>
+          <select id="new-t-stage" class="w-full h-11 px-3 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-green">
+            <option selected>Group Stage + Knockouts</option>
+            <option>Round Robin + Final</option>
+            <option>Direct Knockout</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Step 4: Match Rules -->
+      <section data-step-panel="4" hidden class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Step 4: Match Rules</h2>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="flex flex-col gap-1.5">
+            <label for="rule-pp" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Powerplay Overs</label>
+            <input id="rule-pp" type="number" value="6" class="w-full h-11 px-3 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-stat text-stat-tabular tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-green">
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="rule-bowler" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Max Overs/Bowler</label>
+            <input id="rule-bowler" type="number" value="4" class="w-full h-11 px-3 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-stat text-stat-tabular tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-green">
+          </div>
+        </div>
+        <label class="flex items-center justify-between gap-2 py-2 border-t border-light-outline-variant dark:border-dark-outline-variant cursor-pointer">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Enable Super Over on Tied Matches</span>
+          <input type="checkbox" checked class="w-5 h-5 rounded text-primary-green focus:ring-primary-green border-light-outline dark:border-dark-outline">
+        </label>
+      </section>
+
+      <!-- Step 5: Groups -->
+      <section data-step-panel="5" hidden class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Step 5: Groups Setup</h2>
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="p-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Group A</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-40 dark:text-primary-green">4 Teams · Top 2 Qualify</span>
+          </div>
+          <div class="p-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Group B</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-40 dark:text-primary-green">4 Teams · Top 2 Qualify</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 6: Review and Create -->
+      <section data-step-panel="6" hidden class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Step 6: Review &amp; Create</h2>
+        <div class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+          <div class="py-2 flex justify-between gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Name</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface text-right">PCL Winter T20 Challenge</span>
+          </div>
+          <div class="py-2 flex justify-between gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Format</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">T20 · 20 Overs</span>
+          </div>
+          <div class="py-2 flex justify-between gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Groups</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">2 Groups (8 Teams)</span>
+          </div>
+        </div>
+        <div id="create-success" hidden role="status" class="rounded-md bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container p-gutter-md flex items-center justify-between gap-2">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Tournament created!</span>
+          <a href="../admin-tournament-management/AdminTournamentManagement.html" data-design-text-token="label-md" class="font-label text-label-md underline">Manage</a>
+        </div>
+      </section>
+
+      <!-- Wizard Navigation Buttons -->
+      <div class="flex items-center gap-gutter-sm">
+        <button id="prev-btn" type="button" onclick="changeStep(-1)" disabled class="flex-1 h-11 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-lg disabled:opacity-40">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Previous</span>
+        </button>
+        <button id="next-btn" type="button" onclick="changeStep(1)" class="flex-1 h-11 rounded-md bg-primary-green text-dark-background font-label text-label-lg">
+          <span id="next-label" data-design-text-token="label-lg" class="font-label text-label-lg">Next Step</span>
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    let currentStep = 1;
+    const titles = [
+      'Step 1 of 6 · Basic Information',
+      'Step 2 of 6 · Branding',
+      'Step 3 of 6 · Format',
+      'Step 4 of 6 · Match Rules',
+      'Step 5 of 6 · Groups',
+      'Step 6 of 6 · Review & Create'
+    ];
+    function goStep(n) {
+      currentStep = n;
+      document.querySelectorAll('[data-step-panel]').forEach(p => {
+        if (Number(p.getAttribute('data-step-panel')) === n) p.removeAttribute('hidden');
+        else p.setAttribute('hidden', '');
+      });
+      document.querySelectorAll('[data-step-pill]').forEach(pill => {
+        const idx = Number(pill.getAttribute('data-step-pill'));
+        if (idx === n) {
+          pill.className = 'py-1.5 rounded-sm bg-light-secondary dark:bg-dark-primary text-light-on-secondary dark:text-dark-on-primary font-label text-label-sm';
+        } else {
+          pill.className = 'py-1.5 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm';
+        }
+      });
+      document.getElementById('step-subtitle').textContent = titles[n - 1];
+      document.getElementById('wizard-progress').style.width = ((n / 6) * 100).toFixed(1) + '%';
+      document.getElementById('prev-btn').disabled = n === 1;
+      document.getElementById('next-label').textContent = n === 6 ? 'Create Tournament' : 'Next Step';
+    }
+    function changeStep(delta) {
+      if (currentStep === 6 && delta === 1) {
+        document.getElementById('create-success').removeAttribute('hidden');
+        return;
+      }
+      const next = Math.min(6, Math.max(1, currentStep + delta));
+      goStep(next);
+    }
+  </script>
+
+
+</body></html>

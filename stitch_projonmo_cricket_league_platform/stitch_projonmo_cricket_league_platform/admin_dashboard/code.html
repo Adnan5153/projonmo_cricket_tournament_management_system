@@ -1,0 +1,379 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — PCL</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-green': '#16C784',
+        'primary-dark-green': '#0D9F65',
+        'deep-navy': '#101B2D',
+        'secondary-text': '#8491A5',
+        'success': '#16C784',
+        'warning': '#F5A623',
+        'error': '#F04452',
+        'live': '#F04452',
+        'primary-10': '#002112',
+        'primary-30': '#005233',
+        'primary-40': '#006C45',
+        'primary-95': '#BFFFD8',
+        'secondary-20': '#263144',
+        'secondary-30': '#3C475B',
+        'secondary-40': '#545F74',
+        'secondary-70': '#A1ABC3',
+        'secondary-90': '#D8E3FC',
+        'secondary-95': '#ECF0FF',
+        'error-10': '#410008',
+        'error-30': '#92001F',
+        'error-90': '#FFDAD9',
+        'error-95': '#FFEDEC',
+        'warning-10': '#291800',
+        'warning-90': '#FFDDB4',
+        'light-background': '#F5F7FA',
+        'light-on-background': '#172033',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#172033',
+        'light-surface-container': '#ECF0FF',
+        'light-surface-container-low': '#F5F7FA',
+        'light-surface-container-high': '#D8E3FC',
+        'light-on-surface-variant': '#545F74',
+        'light-primary': '#16C784',
+        'light-on-primary': '#0B1220',
+        'light-primary-container': '#BFFFD8',
+        'light-on-primary-container': '#002112',
+        'light-secondary': '#101B2D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D8E3FC',
+        'light-on-secondary-container': '#101B2D',
+        'light-error-container': '#FFDAD9',
+        'light-on-error-container': '#410008',
+        'light-warning-container': '#FFDDB4',
+        'light-on-warning-container': '#291800',
+        'light-outline': '#8491A5',
+        'light-outline-variant': '#D8E3FC',
+        'dark-background': '#0B1220',
+        'dark-on-background': '#F5F7FA',
+        'dark-surface': '#151F30',
+        'dark-on-surface': '#F5F7FA',
+        'dark-surface-container': '#101B2D',
+        'dark-surface-container-low': '#0B1220',
+        'dark-surface-container-high': '#263144',
+        'dark-on-surface-variant': '#A1ABC3',
+        'dark-primary': '#16C784',
+        'dark-on-primary': '#0B1220',
+        'dark-primary-container': '#005233',
+        'dark-on-primary-container': '#BFFFD8',
+        'dark-secondary': '#263144',
+        'dark-on-secondary': '#F5F7FA',
+        'dark-secondary-container': '#3C475B',
+        'dark-on-secondary-container': '#F5F7FA',
+        'dark-error-container': '#92001F',
+        'dark-on-error-container': '#FFEDEC',
+        'dark-warning-container': '#291800',
+        'dark-on-warning-container': '#FFDDB4',
+        'dark-outline': '#8491A5',
+        'dark-outline-variant': '#263144',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'score': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'stat': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'score-hero': ['36px', { lineHeight: '40px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'score-hero-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'bn-title': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'bn-body': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'stat-tabular': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Shared Admin Top App Bar -->
+    <header class="sticky top-0 z-20 bg-light-surface dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant px-page-margin py-gutter-md flex items-center justify-between">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-8 h-8 rounded-md bg-light-secondary dark:bg-dark-surface flex items-center justify-center border border-light-outline-variant dark:border-dark-outline-variant">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2L4 5.5V11.5C4 16.8 7.4 21.6 12 23C16.6 21.6 20 16.8 20 11.5V5.5L12 2Z" fill="#16C784"></path>
+            <rect x="8.5" y="7" width="1.6" height="9" rx="0.8" fill="#0B1220"></rect>
+            <rect x="11.2" y="7" width="1.6" height="9" rx="0.8" fill="#0B1220"></rect>
+            <rect x="13.9" y="7" width="1.6" height="9" rx="0.8" fill="#0B1220"></rect>
+            <rect x="8" y="6.2" width="8" height="1.4" rx="0.7" fill="#0B1220"></rect>
+          </svg>
+        </div>
+        <div>
+          <span data-design-text-token="title-md" class="block font-title text-title-md text-light-on-surface dark:text-dark-on-surface leading-tight">PCL Admin</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm block text-light-on-surface-variant dark:text-dark-on-surface-variant">Tournament Operations</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-xs">
+        <button id="lang-btn" type="button" onclick="toggleLang()" class="min-h-[36px] px-2.5 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">
+          <span data-design-text-token="label-sm" id="lang-text" class="font-label text-label-sm">EN</span>
+        </button>
+        <button type="button" onclick="document.documentElement.classList.toggle(&#39;dark&#39;)" aria-label="Toggle dark mode" class="w-9 h-9 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dark_mode</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex flex-col gap-gutter-lg px-page-margin pt-gutter-lg">
+
+      <!-- Welcome Header -->
+      <section aria-labelledby="welcome-heading" class="flex items-center justify-between gap-2">
+        <div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-40 dark:text-primary-green uppercase">Tournament Admin</span>
+          <h1 id="welcome-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-background dark:text-dark-on-background">Welcome, Tariq Hasan</h1>
+        </div>
+        <a href="../admin-profile-settings/AdminProfileSettings.html" aria-label="Open Admin Profile" class="w-10 h-10 rounded-full overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant shrink-0">
+          <img src="images/image_1.png" alt="Tariq Hasan" class="w-full h-full object-cover">
+        </a>
+      </section>
+
+      <!-- Assigned Tournament Selector -->
+      <section aria-label="Assigned tournament selector">
+        <a href="../tournament-selector/TournamentSelector.html" class="bg-light-secondary dark:bg-dark-surface-container text-light-on-secondary dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex items-center justify-between gap-3">
+          <div class="min-w-0 flex flex-col gap-0.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-green uppercase">Active Assignment</span>
+            <span data-design-text-token="title-lg" class="font-title text-title-lg truncate">PCL Season 4 — T20</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-70">Group Stage · 3 assigned tournaments</span>
+          </div>
+          <div class="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-dark-surface-container-high text-dark-on-surface font-label text-label-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Switch</span>
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">swap_horiz</span>
+          </div>
+        </a>
+      </section>
+
+      <!-- Tournament Progress & Operational Metrics -->
+      <section aria-labelledby="metrics-heading" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 id="metrics-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-on-background dark:text-dark-on-background">Tournament Overview</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-40 dark:text-primary-green">14 / 24 Matches</span>
+        </div>
+
+        <!-- Progress Card -->
+        <div class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Tournament Progress</span>
+            <span data-design-text-token="stat-tabular" class="font-stat text-stat-tabular text-primary-40 dark:text-primary-green tabular-nums">58%</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high overflow-hidden" role="progressbar" aria-valuenow="58" aria-valuemin="0" aria-valuemax="100">
+            <div class="h-full rounded-full bg-primary-green" style="width: 58%;"></div>
+          </div>
+        </div>
+
+        <!-- 5 Operational KPI Cards -->
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <div class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-error-container dark:text-error uppercase">Active</span>
+            <span data-design-text-token="headline-md" class="font-score text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums">1</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Live Match</span>
+          </div>
+          <div class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Upcoming</span>
+            <span data-design-text-token="headline-md" class="font-score text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums">4</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Fixtures</span>
+          </div>
+          <div class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-40 dark:text-primary-green uppercase">Done</span>
+            <span data-design-text-token="headline-md" class="font-score text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums">14</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Completed</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex items-center justify-between">
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block">Total Teams</span>
+              <span data-design-text-token="headline-md" class="font-score text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums">8</span>
+            </div>
+            <span class="material-symbols-outlined text-[24px] text-primary-40 dark:text-primary-green" aria-hidden="true">groups</span>
+          </div>
+          <div class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex items-center justify-between">
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block">Total Players</span>
+              <span data-design-text-token="headline-md" class="font-score text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums">120</span>
+            </div>
+            <span class="material-symbols-outlined text-[24px] text-primary-40 dark:text-primary-green" aria-hidden="true">person</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Actions (6 Actions) -->
+      <section aria-labelledby="actions-heading" class="flex flex-col gap-gutter-sm">
+        <h2 id="actions-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-on-background dark:text-dark-on-background">Quick Actions</h2>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button type="button" onclick="showAction(&#39;Create Team&#39;)" class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex items-center gap-gutter-sm text-left">
+            <span class="w-9 h-9 rounded-md bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group_add</span>
+            </span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Create Team</span>
+          </button>
+
+          <button type="button" onclick="showAction(&#39;Add Player&#39;)" class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex items-center gap-gutter-sm text-left">
+            <span class="w-9 h-9 rounded-md bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person_add</span>
+            </span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Add Player</span>
+          </button>
+
+          <button type="button" onclick="showAction(&#39;Create Fixture&#39;)" class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex items-center gap-gutter-sm text-left">
+            <span class="w-9 h-9 rounded-md bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">event_note</span>
+            </span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Create Fixture</span>
+          </button>
+
+          <button type="button" onclick="showAction(&#39;Start Match&#39;)" class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex items-center gap-gutter-sm text-left">
+            <span class="w-9 h-9 rounded-md bg-light-warning-container dark:bg-dark-secondary text-light-on-warning-container dark:text-warning flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">play_arrow</span>
+            </span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Start Match</span>
+          </button>
+
+          <button type="button" onclick="showAction(&#39;Live Scoring&#39;)" class="bg-primary-green text-dark-background rounded-md p-gutter-md flex items-center gap-gutter-sm text-left">
+            <span class="w-9 h-9 rounded-md bg-dark-background/15 text-dark-background flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">scoreboard</span>
+            </span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Live Scoring</span>
+          </button>
+
+          <button type="button" onclick="showAction(&#39;Manage Tournament&#39;)" class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex items-center gap-gutter-sm text-left">
+            <span class="w-9 h-9 rounded-md bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">tune</span>
+            </span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Manage Tournament</span>
+          </button>
+        </div>
+
+        <!-- Inline Action Feedback Banner -->
+        <div id="action-toast" hidden role="status" class="rounded-md bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container px-gutter-md py-2.5 flex items-center justify-between gap-2">
+          <span id="action-toast-text" data-design-text-token="label-md" class="font-label text-label-md"></span>
+          <button type="button" onclick="document.getElementById(&#39;action-toast&#39;).setAttribute(&#39;hidden&#39;, &#39;&#39;)" aria-label="Dismiss" class="text-current">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Active & Next Match Queue -->
+      <section aria-labelledby="queue-heading" class="flex flex-col gap-gutter-sm">
+        <h2 id="queue-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-on-background dark:text-dark-on-background">Match Operations</h2>
+
+        <div class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-2">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container uppercase">Live Now</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Match 14 · Sher-e-Bangla</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Dhaka Strikers vs Chattogram</span>
+            <span data-design-text-token="stat-tabular" class="font-stat text-stat-tabular text-primary-40 dark:text-primary-green tabular-nums">148/4 (16.4)</span>
+          </div>
+          <button type="button" onclick="showAction(&#39;Live Scoring — Match 14&#39;)" class="w-full py-2.5 rounded-md bg-primary-green text-dark-background font-label text-label-md">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Open Live Scoring Console</span>
+          </button>
+        </div>
+
+        <div class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-2">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Next Fixture</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Today, 6:30 PM</span>
+          </div>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Sylhet Falcons vs Khulna Tigers</span>
+          <button type="button" onclick="showAction(&#39;Start Match &amp; Toss — Match 15&#39;)" class="w-full py-2.5 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-md">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Conduct Toss &amp; Match Setup</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Admin Bottom Navigation -->
+    <nav data-component-id="nav-admin" data-component-type="tabs" data-component-variant="bottom-nav" aria-label="Tournament Admin navigation" class="fixed bottom-0 left-0 right-0 max-w-md mx-auto z-30 bg-light-surface dark:bg-dark-surface-container border-t border-light-outline-variant dark:border-dark-outline-variant px-2 py-2 flex items-center justify-around">
+      <a href="AdminDashboard.html" aria-current="page" class="flex flex-col items-center gap-0.5 px-3 py-1 text-primary-40 dark:text-primary-green">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">dashboard</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Dashboard</span>
+      </a>
+      <a href="../tournament-selector/TournamentSelector.html" class="flex flex-col items-center gap-0.5 px-3 py-1 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">emoji_events</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Tournaments</span>
+      </a>
+      <a href="../admin-profile-settings/AdminProfileSettings.html" class="flex flex-col items-center gap-0.5 px-3 py-1 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">manage_accounts</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    function toggleLang() {
+      const lbl = document.getElementById('lang-text');
+      lbl.textContent = lbl.textContent === 'EN' ? 'বাং' : 'EN';
+    }
+    function showAction(name) {
+      const toast = document.getElementById('action-toast');
+      document.getElementById('action-toast-text').textContent = name + ' ready for PCL Season 4';
+      toast.removeAttribute('hidden');
+    }
+  </script>
+
+
+</body></html>

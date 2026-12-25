@@ -1,0 +1,340 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Scoring — PCL Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-green': '#16C784',
+        'primary-dark-green': '#0D9F65',
+        'deep-navy': '#101B2D',
+        'secondary-text': '#8491A5',
+        'success': '#16C784',
+        'warning': '#F5A623',
+        'error': '#F04452',
+        'live': '#F04452',
+        'primary-10': '#002112',
+        'primary-30': '#005233',
+        'primary-40': '#006C45',
+        'primary-95': '#BFFFD8',
+        'secondary-20': '#263144',
+        'secondary-30': '#3C475B',
+        'secondary-40': '#545F74',
+        'secondary-70': '#A1ABC3',
+        'secondary-90': '#D8E3FC',
+        'secondary-95': '#ECF0FF',
+        'error-10': '#410008',
+        'error-30': '#92001F',
+        'error-90': '#FFDAD9',
+        'error-95': '#FFEDEC',
+        'warning-10': '#291800',
+        'warning-90': '#FFDDB4',
+        'light-background': '#F5F7FA',
+        'light-on-background': '#172033',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#172033',
+        'light-surface-container': '#ECF0FF',
+        'light-surface-container-low': '#F5F7FA',
+        'light-surface-container-high': '#D8E3FC',
+        'light-on-surface-variant': '#545F74',
+        'light-primary': '#16C784',
+        'light-on-primary': '#0B1220',
+        'light-primary-container': '#BFFFD8',
+        'light-on-primary-container': '#002112',
+        'light-secondary': '#101B2D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D8E3FC',
+        'light-on-secondary-container': '#101B2D',
+        'light-error-container': '#FFDAD9',
+        'light-on-error-container': '#410008',
+        'light-warning-container': '#FFDDB4',
+        'light-on-warning-container': '#291800',
+        'light-outline': '#8491A5',
+        'light-outline-variant': '#D8E3FC',
+        'dark-background': '#0B1220',
+        'dark-on-background': '#F5F7FA',
+        'dark-surface': '#151F30',
+        'dark-on-surface': '#F5F7FA',
+        'dark-surface-container': '#101B2D',
+        'dark-surface-container-low': '#0B1220',
+        'dark-surface-container-high': '#263144',
+        'dark-on-surface-variant': '#A1ABC3',
+        'dark-primary': '#16C784',
+        'dark-on-primary': '#0B1220',
+        'dark-primary-container': '#005233',
+        'dark-on-primary-container': '#BFFFD8',
+        'dark-secondary': '#263144',
+        'dark-on-secondary': '#F5F7FA',
+        'dark-secondary-container': '#3C475B',
+        'dark-on-secondary-container': '#F5F7FA',
+        'dark-error-container': '#92001F',
+        'dark-on-error-container': '#FFEDEC',
+        'dark-warning-container': '#291800',
+        'dark-on-warning-container': '#FFDDB4',
+        'dark-outline': '#8491A5',
+        'dark-outline-variant': '#263144',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'score': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'stat': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'score-hero': ['36px', { lineHeight: '40px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'score-hero-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'bn-title': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'bn-body': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'stat-tabular': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col pb-8" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Compact Scorer Header -->
+    <header class="sticky top-0 z-20 bg-light-surface dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant px-page-margin py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <a href="../admin-match-setup/AdminMatchSetup.html" aria-label="Back to Match Setup" class="w-9 h-9 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="min-w-0 flex items-center gap-2">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container uppercase">Live</span>
+          <h1 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface truncate">M14 · DS vs CR</h1>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <a href="../admin-manual-score-update/AdminManualScoreUpdate.html" class="px-2.5 py-1.5 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">Manual</a>
+        <button type="button" onclick="saveMatchState()" class="px-3 py-1.5 rounded-full bg-primary-green text-dark-background font-label text-label-sm">Save</button>
+      </div>
+    </header>
+
+    <main class="flex flex-col gap-gutter-md px-page-margin pt-gutter-md">
+
+      <!-- Live Scoreboard Card -->
+      <section aria-label="Live score summary" class="bg-light-secondary dark:bg-dark-surface-container text-light-on-secondary dark:text-dark-on-surface rounded-lg p-gutter-md flex flex-col gap-2">
+        <div class="flex items-baseline justify-between gap-2">
+          <div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-70 uppercase block">Dhaka Strikers · 2nd Inn</span>
+            <div class="flex items-baseline gap-2">
+              <span id="score-main" data-design-text-token="score-hero-mobile" class="font-score text-score-hero-mobile tabular-nums">148/4</span>
+              <span id="score-overs" data-design-text-token="title-md" class="font-title text-title-md text-secondary-70 tabular-nums">(16.4 ov)</span>
+            </div>
+          </div>
+          <div class="text-right">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-70 block">CRR <strong class="text-dark-on-surface tabular-nums">8.88</strong></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-green">Target 166</span>
+          </div>
+        </div>
+        <div class="pt-2 border-t border-dark-outline-variant flex items-center justify-between">
+          <span id="need-line" data-design-text-token="label-md" class="font-label text-label-md text-primary-green">Need 18 runs off 20 balls</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-70 tabular-nums">RRR 5.40</span>
+        </div>
+      </section>
+
+      <!-- Current Striker, Non-Striker & Bowler -->
+      <section aria-label="Active players" class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+        <div class="px-gutter-md py-2.5 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-primary-green" aria-hidden="true"></span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Tamim Rahman *</span>
+          </div>
+          <span id="striker-stat" data-design-text-token="stat-tabular" class="font-stat text-stat-tabular text-light-on-surface dark:text-dark-on-surface tabular-nums">64 (38) · 4s:7 6s:2</span>
+        </div>
+        <div class="px-gutter-md py-2.5 flex items-center justify-between gap-2">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant pl-3.5">Mahmudullah</span>
+          <span data-design-text-token="stat-tabular" class="font-stat text-stat-tabular text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">18 (12) · 4s:2 6s:0</span>
+        </div>
+        <div class="px-gutter-md py-2.5 flex items-center justify-between gap-2 bg-light-surface-container-low dark:bg-dark-surface-container">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Mustafizur Khan</span>
+          <span data-design-text-token="stat-tabular" class="font-stat text-stat-tabular text-primary-40 dark:text-primary-green tabular-nums">3.4-0-26-2</span>
+        </div>
+      </section>
+
+      <!-- Last Deliveries & Edit Previous -->
+      <section aria-label="Last deliveries" class="flex items-center justify-between gap-2 bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md px-gutter-md py-2">
+        <div id="ball-strip" class="flex items-center gap-1.5 overflow-x-auto">
+          <span class="w-7 h-7 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-stat text-label-sm flex items-center justify-center shrink-0">1</span>
+          <span class="w-7 h-7 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-stat text-label-sm flex items-center justify-center shrink-0">4</span>
+          <span class="w-7 h-7 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-stat text-label-sm flex items-center justify-center shrink-0">0</span>
+          <span class="w-7 h-7 rounded-full bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container font-stat text-label-sm flex items-center justify-center shrink-0">W</span>
+          <span class="w-7 h-7 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-stat text-label-sm flex items-center justify-center shrink-0">1</span>
+          <span class="w-7 h-7 rounded-full bg-primary-green text-dark-background font-stat text-label-sm flex items-center justify-center shrink-0">6</span>
+        </div>
+        <a href="../admin-edit-previous-delivery/AdminEditPreviousDelivery.html" data-design-text-token="label-sm" class="font-label text-label-sm text-primary-40 dark:text-primary-green shrink-0 underline">Edit Ball</a>
+      </section>
+
+      <!-- Large One-Handed Run Keypad -->
+      <section aria-label="Run scoring buttons" class="grid grid-cols-3 gap-gutter-sm">
+        <button type="button" onclick="scoreRuns(0)" class="h-14 rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-score text-headline-md">0</button>
+        <button type="button" onclick="scoreRuns(1)" class="h-14 rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-score text-headline-md">1</button>
+        <button type="button" onclick="scoreRuns(2)" class="h-14 rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-score text-headline-md">2</button>
+        <button type="button" onclick="scoreRuns(3)" class="h-14 rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-score text-headline-md">3</button>
+        <button type="button" onclick="scoreRuns(4)" class="h-14 rounded-md bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-score text-headline-md">4</button>
+        <button type="button" onclick="scoreRuns(6)" class="h-14 rounded-md bg-primary-green text-dark-background font-score text-headline-md">6</button>
+      </section>
+
+      <!-- Extras, Wicket & Penalty Row -->
+      <section aria-label="Extras and wicket actions" class="grid grid-cols-3 gap-gutter-xs">
+        <button type="button" onclick="openContext(&#39;wide&#39;)" class="h-11 rounded-md bg-light-warning-container dark:bg-dark-secondary text-light-on-warning-container dark:text-warning font-label text-label-md">Wide</button>
+        <button type="button" onclick="openContext(&#39;noball&#39;)" class="h-11 rounded-md bg-light-warning-container dark:bg-dark-secondary text-light-on-warning-container dark:text-warning font-label text-label-md">No-Ball</button>
+        <button type="button" onclick="openContext(&#39;bye&#39;)" class="h-11 rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md">Bye</button>
+        <button type="button" onclick="openContext(&#39;legbye&#39;)" class="h-11 rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md">Leg Bye</button>
+        <button type="button" onclick="openContext(&#39;wicket&#39;)" class="h-11 rounded-md bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container font-label text-label-md">Wicket</button>
+        <button type="button" onclick="openContext(&#39;penalty&#39;)" class="h-11 rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md">Penalty</button>
+      </section>
+
+      <!-- Contextual Panel for Wicket / Extras -->
+      <section id="wicket-panel" hidden aria-label="Wicket details" class="bg-light-surface dark:bg-dark-surface border-2 border-error rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-error-container dark:text-error">Record Wicket</span>
+          <button type="button" onclick="document.getElementById(&#39;wicket-panel&#39;).setAttribute(&#39;hidden&#39;, &#39;&#39;)" aria-label="Close wicket panel">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-xs">
+          <select aria-label="Dismissal type" class="h-10 px-2.5 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">
+            <option>Caught</option>
+            <option>Bowled</option>
+            <option>LBW</option>
+            <option>Run Out</option>
+            <option>Stumped</option>
+          </select>
+          <select aria-label="New batsman" class="h-10 px-2.5 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">
+            <option>Afif Hossain (#88)</option>
+            <option>Nurul Hasan (#17)</option>
+            <option>Mahedi Hasan (#55)</option>
+          </select>
+        </div>
+        <button type="button" onclick="confirmWicket()" class="w-full h-10 rounded-md bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container font-label text-label-md">Confirm Wicket</button>
+      </section>
+
+      <!-- Utility & Innings Controls -->
+      <section aria-label="Undo and innings controls" class="grid grid-cols-3 gap-gutter-xs">
+        <button type="button" onclick="undoBall()" class="h-10 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-label text-label-sm inline-flex items-center justify-center gap-1">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">undo</span>
+          <span>Undo</span>
+        </button>
+        <button type="button" onclick="saveMatchState(&#39;Strike swapped&#39;)" class="h-10 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">Swap Strike</button>
+        <button type="button" onclick="saveMatchState(&#39;Innings break recorded&#39;)" class="h-10 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">End Innings</button>
+      </section>
+
+      <!-- Save Confirmation -->
+      <div id="scorer-toast" hidden role="status" class="rounded-md bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container p-gutter-sm flex items-center justify-between gap-2">
+        <span id="scorer-toast-text" data-design-text-token="label-md" class="font-label text-label-md">Score synced &amp; saved.</span>
+        <button type="button" onclick="document.getElementById(&#39;scorer-toast&#39;).setAttribute(&#39;hidden&#39;, &#39;&#39;)" aria-label="Dismiss">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    let runs = 148, wickets = 4, balls = 100;
+    const history = [];
+    function renderScore() {
+      const ov = Math.floor(balls / 6) + '.' + (balls % 6);
+      document.getElementById('score-main').textContent = runs + '/' + wickets;
+      document.getElementById('score-overs').textContent = '(' + ov + ' ov)';
+      const remRuns = Math.max(0, 166 - runs);
+      const remBalls = Math.max(0, 120 - balls);
+      document.getElementById('need-line').textContent = remRuns === 0 ? 'Target chased!' : 'Need ' + remRuns + ' runs off ' + remBalls + ' balls';
+    }
+    function scoreRuns(r) {
+      history.push({ runs, wickets, balls });
+      runs += r;
+      balls += 1;
+      renderScore();
+    }
+    function undoBall() {
+      if (!history.length) return;
+      const prev = history.pop();
+      runs = prev.runs; wickets = prev.wickets; balls = prev.balls;
+      renderScore();
+      saveMatchState('Last delivery undone');
+    }
+    function openContext(type) {
+      if (type === 'wicket') {
+        document.getElementById('wicket-panel').removeAttribute('hidden');
+        return;
+      }
+      history.push({ runs, wickets, balls });
+      if (type === 'wide' || type === 'noball') { runs += 1; }
+      else if (type === 'penalty') { runs += 5; }
+      else { runs += 1; balls += 1; }
+      renderScore();
+      saveMatchState(type.toUpperCase() + ' recorded');
+    }
+    function confirmWicket() {
+      history.push({ runs, wickets, balls });
+      wickets = Math.min(10, wickets + 1);
+      balls += 1;
+      document.getElementById('wicket-panel').setAttribute('hidden', '');
+      renderScore();
+      saveMatchState('Wicket recorded');
+    }
+    function saveMatchState(msg) {
+      document.getElementById('scorer-toast-text').textContent = msg || 'Score synced & saved.';
+      document.getElementById('scorer-toast').removeAttribute('hidden');
+    }
+  </script>
+
+
+</body></html>

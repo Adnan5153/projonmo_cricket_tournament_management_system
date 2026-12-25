@@ -1,0 +1,320 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tournament Selector — PCL Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-green': '#16C784',
+        'primary-dark-green': '#0D9F65',
+        'deep-navy': '#101B2D',
+        'secondary-text': '#8491A5',
+        'success': '#16C784',
+        'warning': '#F5A623',
+        'error': '#F04452',
+        'live': '#F04452',
+        'primary-10': '#002112',
+        'primary-30': '#005233',
+        'primary-40': '#006C45',
+        'primary-95': '#BFFFD8',
+        'secondary-20': '#263144',
+        'secondary-30': '#3C475B',
+        'secondary-40': '#545F74',
+        'secondary-70': '#A1ABC3',
+        'secondary-90': '#D8E3FC',
+        'secondary-95': '#ECF0FF',
+        'error-10': '#410008',
+        'error-30': '#92001F',
+        'error-90': '#FFDAD9',
+        'error-95': '#FFEDEC',
+        'warning-10': '#291800',
+        'warning-90': '#FFDDB4',
+        'light-background': '#F5F7FA',
+        'light-on-background': '#172033',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#172033',
+        'light-surface-container': '#ECF0FF',
+        'light-surface-container-low': '#F5F7FA',
+        'light-surface-container-high': '#D8E3FC',
+        'light-on-surface-variant': '#545F74',
+        'light-primary': '#16C784',
+        'light-on-primary': '#0B1220',
+        'light-primary-container': '#BFFFD8',
+        'light-on-primary-container': '#002112',
+        'light-secondary': '#101B2D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D8E3FC',
+        'light-on-secondary-container': '#101B2D',
+        'light-error-container': '#FFDAD9',
+        'light-on-error-container': '#410008',
+        'light-warning-container': '#FFDDB4',
+        'light-on-warning-container': '#291800',
+        'light-outline': '#8491A5',
+        'light-outline-variant': '#D8E3FC',
+        'dark-background': '#0B1220',
+        'dark-on-background': '#F5F7FA',
+        'dark-surface': '#151F30',
+        'dark-on-surface': '#F5F7FA',
+        'dark-surface-container': '#101B2D',
+        'dark-surface-container-low': '#0B1220',
+        'dark-surface-container-high': '#263144',
+        'dark-on-surface-variant': '#A1ABC3',
+        'dark-primary': '#16C784',
+        'dark-on-primary': '#0B1220',
+        'dark-primary-container': '#005233',
+        'dark-on-primary-container': '#BFFFD8',
+        'dark-secondary': '#263144',
+        'dark-on-secondary': '#F5F7FA',
+        'dark-secondary-container': '#3C475B',
+        'dark-on-secondary-container': '#F5F7FA',
+        'dark-error-container': '#92001F',
+        'dark-on-error-container': '#FFEDEC',
+        'dark-warning-container': '#291800',
+        'dark-on-warning-container': '#FFDDB4',
+        'dark-outline': '#8491A5',
+        'dark-outline-variant': '#263144',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'score': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'stat': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'score-hero': ['36px', { lineHeight: '40px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'score-hero-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'bn-title': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'bn-body': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'stat-tabular': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Shared Admin Top App Bar -->
+    <header class="sticky top-0 z-20 bg-light-surface dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant px-page-margin py-gutter-md flex items-center justify-between">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-8 h-8 rounded-md bg-light-secondary dark:bg-dark-surface flex items-center justify-center border border-light-outline-variant dark:border-dark-outline-variant">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2L4 5.5V11.5C4 16.8 7.4 21.6 12 23C16.6 21.6 20 16.8 20 11.5V5.5L12 2Z" fill="#16C784"></path>
+            <rect x="8.5" y="7" width="1.6" height="9" rx="0.8" fill="#0B1220"></rect>
+            <rect x="11.2" y="7" width="1.6" height="9" rx="0.8" fill="#0B1220"></rect>
+            <rect x="13.9" y="7" width="1.6" height="9" rx="0.8" fill="#0B1220"></rect>
+            <rect x="8" y="6.2" width="8" height="1.4" rx="0.7" fill="#0B1220"></rect>
+          </svg>
+        </div>
+        <div>
+          <span data-design-text-token="title-md" class="block font-title text-title-md text-light-on-surface dark:text-dark-on-surface leading-tight">PCL Admin</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm block text-light-on-surface-variant dark:text-dark-on-surface-variant">Assigned Tournaments</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-xs">
+        <button id="lang-btn" type="button" onclick="toggleLang()" class="min-h-[36px] px-2.5 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">
+          <span data-design-text-token="label-sm" id="lang-text" class="font-label text-label-sm">EN</span>
+        </button>
+        <button type="button" onclick="document.documentElement.classList.toggle(&#39;dark&#39;)" aria-label="Toggle dark mode" class="w-9 h-9 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dark_mode</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex flex-col gap-gutter-lg px-page-margin pt-gutter-lg">
+      <!-- Page Title -->
+      <section aria-labelledby="selector-heading" class="flex flex-col gap-1">
+        <h1 id="selector-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-background dark:text-dark-on-background">Switch Tournament</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Select an assigned tournament to manage its teams, fixtures, and live matches.</p>
+      </section>
+
+      <!-- Filter Chips -->
+      <section aria-label="Filter assigned tournaments" class="flex items-center gap-gutter-sm overflow-x-auto pb-1">
+        <button type="button" onclick="filterTournaments(&#39;all&#39;, this)" class="tour-chip shrink-0 px-3.5 py-2 rounded-full bg-light-secondary dark:bg-dark-primary text-light-on-secondary dark:text-dark-on-primary font-label text-label-md">
+          <span data-design-text-token="label-md" class="font-label text-label-md">All (3)</span>
+        </button>
+        <button type="button" onclick="filterTournaments(&#39;active&#39;, this)" class="tour-chip shrink-0 px-3.5 py-2 rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Active</span>
+        </button>
+        <button type="button" onclick="filterTournaments(&#39;upcoming&#39;, this)" class="tour-chip shrink-0 px-3.5 py-2 rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Upcoming</span>
+        </button>
+        <button type="button" onclick="filterTournaments(&#39;completed&#39;, this)" class="tour-chip shrink-0 px-3.5 py-2 rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Completed</span>
+        </button>
+      </section>
+
+      <!-- Assigned Tournaments List -->
+      <section aria-label="Assigned tournament list" class="flex flex-col gap-gutter-sm">
+
+        <!-- 1. Selected Active Tournament -->
+        <article data-tour-status="active" class="tour-card bg-light-surface dark:bg-dark-surface border-2 border-primary-green rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-2">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-0.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container uppercase">Active</span>
+            <span class="selected-badge inline-flex items-center gap-1 font-label text-label-sm text-primary-40 dark:text-primary-green">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Selected</span>
+            </span>
+          </div>
+          <div>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">PCL Season 4 — T20</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Projonmo Sports Org · Group Stage</p>
+          </div>
+          <div class="flex items-center justify-between text-light-on-surface-variant dark:text-dark-on-surface-variant pt-1 border-t border-light-outline-variant dark:border-dark-outline-variant">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">8 Teams · 14/24 Matches</span>
+            <a href="../admin-dashboard/AdminDashboard.html" data-design-text-token="label-md" class="font-label text-label-md text-primary-40 dark:text-primary-green">Open Dashboard</a>
+          </div>
+        </article>
+
+        <!-- 2. Upcoming Assigned Tournament -->
+        <article data-tour-status="upcoming" class="tour-card bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-2">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-0.5 rounded-full bg-light-warning-container dark:bg-dark-secondary text-light-on-warning-container dark:text-warning uppercase">Upcoming</span>
+            <span class="selected-badge hidden inline-flex items-center gap-1 font-label text-label-sm text-primary-40 dark:text-primary-green">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Selected</span>
+            </span>
+          </div>
+          <div>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Dhaka Premier T20 Cup</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Dhaka Metro Cricket · Starts Jan 12</p>
+          </div>
+          <div class="flex items-center justify-between pt-1 border-t border-light-outline-variant dark:border-dark-outline-variant">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">6 Teams · 0/15 Matches</span>
+            <button type="button" onclick="selectTournament(this)" class="select-btn px-3 py-1.5 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Switch to this</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- 3. Completed Assigned Tournament -->
+        <article data-tour-status="completed" class="tour-card bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-2">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Completed</span>
+            <span class="selected-badge hidden inline-flex items-center gap-1 font-label text-label-sm text-primary-40 dark:text-primary-green">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Selected</span>
+            </span>
+          </div>
+          <div>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Chattogram Club T20</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Port City Cricket · Final Completed</p>
+          </div>
+          <div class="flex items-center justify-between pt-1 border-t border-light-outline-variant dark:border-dark-outline-variant">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">8 Teams · 18/18 Matches</span>
+            <button type="button" onclick="selectTournament(this)" class="select-btn px-3 py-1.5 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Switch to this</span>
+            </button>
+          </div>
+        </article>
+
+      </section>
+    </main>
+
+    <!-- Shared Admin Bottom Navigation -->
+    <nav data-component-id="nav-admin" data-component-type="tabs" data-component-variant="bottom-nav" aria-label="Tournament Admin navigation" class="fixed bottom-0 left-0 right-0 max-w-md mx-auto z-30 bg-light-surface dark:bg-dark-surface-container border-t border-light-outline-variant dark:border-dark-outline-variant px-2 py-2 flex items-center justify-around">
+      <a href="../admin-dashboard/AdminDashboard.html" class="flex flex-col items-center gap-0.5 px-3 py-1 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">dashboard</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Dashboard</span>
+      </a>
+      <a href="TournamentSelector.html" aria-current="page" class="flex flex-col items-center gap-0.5 px-3 py-1 text-primary-40 dark:text-primary-green">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">emoji_events</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Tournaments</span>
+      </a>
+      <a href="../admin-profile-settings/AdminProfileSettings.html" class="flex flex-col items-center gap-0.5 px-3 py-1 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">manage_accounts</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    function toggleLang() {
+      const lbl = document.getElementById('lang-text');
+      lbl.textContent = lbl.textContent === 'EN' ? 'বাং' : 'EN';
+    }
+    function filterTournaments(status, btn) {
+      document.querySelectorAll('.tour-chip').forEach(c => {
+        c.className = 'tour-chip shrink-0 px-3.5 py-2 rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md';
+      });
+      btn.className = 'tour-chip shrink-0 px-3.5 py-2 rounded-full bg-light-secondary dark:bg-dark-primary text-light-on-secondary dark:text-dark-on-primary font-label text-label-md';
+      document.querySelectorAll('[data-tour-status]').forEach(el => {
+        if (status === 'all' || el.getAttribute('data-tour-status') === status) {
+          el.removeAttribute('hidden');
+        } else {
+          el.setAttribute('hidden', '');
+        }
+      });
+    }
+    function selectTournament(btn) {
+      document.querySelectorAll('.tour-card').forEach(card => {
+        card.classList.remove('border-2', 'border-primary-green');
+        card.classList.add('border', 'border-light-outline-variant', 'dark:border-dark-outline-variant');
+        const badge = card.querySelector('.selected-badge');
+        if (badge) badge.classList.add('hidden');
+      });
+      const target = btn.closest('.tour-card');
+      target.classList.remove('border', 'border-light-outline-variant', 'dark:border-dark-outline-variant');
+      target.classList.add('border-2', 'border-primary-green');
+      const badge = target.querySelector('.selected-badge');
+      if (badge) badge.classList.remove('hidden');
+    }
+  </script>
+
+
+</body></html>

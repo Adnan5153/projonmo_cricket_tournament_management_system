@@ -1,0 +1,296 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voice-to-Text Commentary — PCL Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-green': '#16C784',
+        'primary-dark-green': '#0D9F65',
+        'deep-navy': '#101B2D',
+        'secondary-text': '#8491A5',
+        'success': '#16C784',
+        'warning': '#F5A623',
+        'error': '#F04452',
+        'live': '#F04452',
+        'primary-10': '#002112',
+        'primary-30': '#005233',
+        'primary-40': '#006C45',
+        'primary-95': '#BFFFD8',
+        'secondary-20': '#263144',
+        'secondary-30': '#3C475B',
+        'secondary-40': '#545F74',
+        'secondary-70': '#A1ABC3',
+        'secondary-90': '#D8E3FC',
+        'secondary-95': '#ECF0FF',
+        'error-10': '#410008',
+        'error-30': '#92001F',
+        'error-90': '#FFDAD9',
+        'error-95': '#FFEDEC',
+        'warning-10': '#291800',
+        'warning-90': '#FFDDB4',
+        'light-background': '#F5F7FA',
+        'light-on-background': '#172033',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#172033',
+        'light-surface-container': '#ECF0FF',
+        'light-surface-container-low': '#F5F7FA',
+        'light-surface-container-high': '#D8E3FC',
+        'light-on-surface-variant': '#545F74',
+        'light-primary': '#16C784',
+        'light-on-primary': '#0B1220',
+        'light-primary-container': '#BFFFD8',
+        'light-on-primary-container': '#002112',
+        'light-secondary': '#101B2D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D8E3FC',
+        'light-on-secondary-container': '#101B2D',
+        'light-error-container': '#FFDAD9',
+        'light-on-error-container': '#410008',
+        'light-warning-container': '#FFDDB4',
+        'light-on-warning-container': '#291800',
+        'light-outline': '#8491A5',
+        'light-outline-variant': '#D8E3FC',
+        'dark-background': '#0B1220',
+        'dark-on-background': '#F5F7FA',
+        'dark-surface': '#151F30',
+        'dark-on-surface': '#F5F7FA',
+        'dark-surface-container': '#101B2D',
+        'dark-surface-container-low': '#0B1220',
+        'dark-surface-container-high': '#263144',
+        'dark-on-surface-variant': '#A1ABC3',
+        'dark-primary': '#16C784',
+        'dark-on-primary': '#0B1220',
+        'dark-primary-container': '#005233',
+        'dark-on-primary-container': '#BFFFD8',
+        'dark-secondary': '#263144',
+        'dark-on-secondary': '#F5F7FA',
+        'dark-secondary-container': '#3C475B',
+        'dark-on-secondary-container': '#F5F7FA',
+        'dark-error-container': '#92001F',
+        'dark-on-error-container': '#FFEDEC',
+        'dark-warning-container': '#291800',
+        'dark-on-warning-container': '#FFDDB4',
+        'dark-outline': '#8491A5',
+        'dark-outline-variant': '#263144',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'score': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'stat': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'score-hero': ['36px', { lineHeight: '40px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'score-hero-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'bn-title': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'bn-body': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'stat-tabular': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col pb-8" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-20 bg-light-surface dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant px-page-margin py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <a href="../admin-commentary-management/AdminCommentaryManagement.html" aria-label="Back to Commentary Management" class="w-9 h-9 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="min-w-0">
+          <h1 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface truncate">Voice-to-Text</h1>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block truncate">M14 · Over 16.5</span>
+        </div>
+      </div>
+
+      <span class="px-2.5 py-1 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm shrink-0">DS 148/4</span>
+    </header>
+
+    <main class="flex flex-col gap-gutter-md px-page-margin pt-gutter-md">
+
+      <!-- Language Selector -->
+      <section aria-label="Recognition language" class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-sm">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block mb-2">Speech Recognition Language</span>
+        <div class="grid grid-cols-2 gap-gutter-xs" role="tablist">
+          <button type="button" id="lang-en" onclick="setLanguage(&#39;en&#39;)" class="h-10 rounded-md bg-primary-green text-dark-background font-label text-label-md">English (EN)</button>
+          <button type="button" id="lang-bn" onclick="setLanguage(&#39;bn&#39;)" class="h-10 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-md" style="font-family: &#39;Noto Sans Bengali&#39;, sans-serif;">বাংলা (Bangla)</button>
+        </div>
+      </section>
+
+      <!-- Microphone Control Card -->
+      <section aria-label="Microphone control" class="bg-light-secondary dark:bg-dark-surface-container text-light-on-secondary dark:text-dark-on-surface rounded-lg p-gutter-lg flex flex-col items-center text-center gap-gutter-sm">
+        <span id="mic-status" data-design-text-token="label-md" class="font-label text-label-md text-primary-green uppercase">Ready to Record · EN</span>
+
+        <button type="button" id="mic-btn" onclick="toggleMic()" aria-label="Toggle microphone recording" class="w-20 h-20 rounded-full bg-primary-green text-dark-background flex items-center justify-center shadow-lg">
+          <span id="mic-icon" class="material-symbols-outlined text-[36px]" aria-hidden="true">mic</span>
+        </button>
+
+        <p id="mic-hint" data-design-text-token="body-sm" class="font-body text-label-sm text-secondary-70">Tap the microphone to dictate commentary. You can edit the text before publishing.</p>
+
+        <!-- Audio Level Bars -->
+        <div id="wave-bars" class="flex items-center gap-1.5 h-6" aria-hidden="true">
+          <span class="w-1 h-2 rounded-full bg-primary-green"></span>
+          <span class="w-1 h-4 rounded-full bg-primary-green"></span>
+          <span class="w-1 h-6 rounded-full bg-primary-green"></span>
+          <span class="w-1 h-3 rounded-full bg-primary-green"></span>
+          <span class="w-1 h-5 rounded-full bg-primary-green"></span>
+          <span class="w-1 h-2 rounded-full bg-primary-green"></span>
+        </div>
+      </section>
+
+      <!-- Editable Transcription Area -->
+      <section aria-label="Editable transcription" class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-2">
+          <label for="transcript-box" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Editable Transcription</label>
+          <button type="button" onclick="clearTranscript()" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-error-container dark:text-error">Clear</button>
+        </div>
+
+        <textarea id="transcript-box" rows="4" class="w-full p-3 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-green">Tamim Rahman steps out and drives firmly through extra cover for a boundary! Dhaka Strikers inch closer to the target.</textarea>
+
+        <div class="flex items-center gap-2 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit_note</span>
+          <span data-design-text-token="body-sm" class="font-body text-label-sm">Review and edit transcription before publishing to spectators.</span>
+        </div>
+      </section>
+
+      <!-- Publish Confirmation -->
+      <section aria-label="Publish confirmation" class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+        <label class="flex items-start gap-2.5 cursor-pointer">
+          <input id="confirm-check" type="checkbox" checked class="mt-0.5 rounded border-light-outline dark:border-dark-outline text-primary-green focus:ring-primary-green">
+          <span data-design-text-token="body-sm" class="font-body text-label-sm text-light-on-surface dark:text-dark-on-surface">I have reviewed the transcribed commentary for accuracy (Over 16.5).</span>
+        </label>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <a href="../admin-commentary-management/AdminCommentaryManagement.html" class="h-11 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-label text-label-md flex items-center justify-center">Cancel</a>
+          <button type="button" onclick="confirmPublish()" class="h-11 rounded-md bg-primary-green text-dark-background font-label text-label-md flex items-center justify-center gap-1.5">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+            <span>Confirm &amp; Publish</span>
+          </button>
+        </div>
+
+        <div id="published-banner" hidden class="rounded-md bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container px-3 py-2.5 flex items-center justify-between gap-2">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Published to Over 16.5 feed!</span>
+          <a href="../admin-commentary-management/AdminCommentaryManagement.html" data-design-text-token="label-sm" class="font-label text-label-sm underline shrink-0">View Feed</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    let currentLang = 'en';
+    let isListening = false;
+
+    const samples = {
+      en: 'Tamim Rahman steps out and drives firmly through extra cover for a boundary! Dhaka Strikers inch closer to the target.',
+      bn: 'তামিম রহমান ক্রিজ ছেড়ে বেরিয়ে এক্সট্রা কাভার দিয়ে দারুণ একটি চার মারলেন! জয়ের আরও কাছে ঢাকা স্ট্রাইকার্স।'
+    };
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      const enBtn = document.getElementById('lang-en');
+      const bnBtn = document.getElementById('lang-bn');
+      const box = document.getElementById('transcript-box');
+      const status = document.getElementById('mic-status');
+
+      if (lang === 'en') {
+        enBtn.className = 'h-10 rounded-md bg-primary-green text-dark-background font-label text-label-md';
+        bnBtn.className = 'h-10 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-md';
+        box.setAttribute('lang', 'en');
+        box.style.fontFamily = 'Inter, sans-serif';
+        box.value = samples.en;
+        status.textContent = isListening ? 'Listening · English' : 'Ready to Record · EN';
+      } else {
+        bnBtn.className = 'h-10 rounded-md bg-primary-green text-dark-background font-label text-label-md';
+        enBtn.className = 'h-10 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-md';
+        box.setAttribute('lang', 'bn');
+        box.style.fontFamily = "'Noto Sans Bengali', sans-serif";
+        box.value = samples.bn;
+        status.textContent = isListening ? 'Listening · বাংলা' : 'Ready to Record · বাংলা';
+      }
+    }
+
+    function toggleMic() {
+      isListening = !isListening;
+      const btn = document.getElementById('mic-btn');
+      const icon = document.getElementById('mic-icon');
+      const status = document.getElementById('mic-status');
+      if (isListening) {
+        btn.className = 'w-20 h-20 rounded-full bg-error text-light-on-secondary flex items-center justify-center shadow-lg';
+        icon.textContent = 'stop';
+        status.textContent = currentLang === 'bn' ? 'Listening · বাংলা' : 'Listening · English';
+      } else {
+        btn.className = 'w-20 h-20 rounded-full bg-primary-green text-dark-background flex items-center justify-center shadow-lg';
+        icon.textContent = 'mic';
+        status.textContent = currentLang === 'bn' ? 'Ready to Record · বাংলা' : 'Ready to Record · EN';
+      }
+    }
+
+    function clearTranscript() {
+      document.getElementById('transcript-box').value = '';
+    }
+
+    function confirmPublish() {
+      if (!document.getElementById('confirm-check').checked) return;
+      document.getElementById('published-banner').removeAttribute('hidden');
+    }
+  </script>
+
+
+</body></html>

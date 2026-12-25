@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module type="JAVA_MODULE" version="4">
+  <component name="NewModuleRootManager" inherit-compiler-output="true">
+    <exclude-output />
+    <content url="file://$MODULE_DIR$">
+      <excludeFolder url="file://$MODULE_DIR$/projonmo_cricket_tournament_management_system/apps/spectator/.dart_tool" />
+      <excludeFolder url="file://$MODULE_DIR$/projonmo_cricket_tournament_management_system/apps/spectator/.pub" />
+      <excludeFolder url="file://$MODULE_DIR$/projonmo_cricket_tournament_management_system/apps/spectator/build" />
+      <excludeFolder url="file://$MODULE_DIR$/projonmo_cricket_tournament_management_system/apps/super_admin/.dart_tool" />
+      <excludeFolder url="file://$MODULE_DIR$/projonmo_cricket_tournament_management_system/apps/super_admin/.pub" />
+      <excludeFolder url="file://$MODULE_DIR$/projonmo_cricket_tournament_management_system/apps/super_admin/build" />
+      <excludeFolder url="file://$MODULE_DIR$/projonmo_cricket_tournament_management_system/apps/tournament_admin/.dart_tool" />
+      <excludeFolder url="file://$MODULE_DIR$/projonmo_cricket_tournament_management_system/apps/tournament_admin/.pub" />
+      <excludeFolder url="file://$MODULE_DIR$/projonmo_cricket_tournament_management_system/apps/tournament_admin/build" />
+      <excludeFolder url="file://$MODULE_DIR$/projonmo_cricket_tournament_management_system/packages/pcl_api_client/.dart_tool" />
+      <excludeFolder url="file://$MODULE_DIR$/projonmo_cricket_tournament_management_system/packages/pcl_api_client/.pub" />
+      <excludeFolder url="file://$MODULE_DIR$/projonmo_cricket_tournament_management_system/packages/pcl_api_client/build" />
+      <excludeFolder url="file://$MODULE_DIR$/projonmo_cricket_tournament_management_system/packages/pcl_design_system/.dart_tool" />
+      <excludeFolder url="file://$MODULE_DIR$/projonmo_cricket_tournament_management_system/packages/pcl_design_system/.pub" />
+      <excludeFolder url="file://$MODULE_DIR$/projonmo_cricket_tournament_management_system/packages/pcl_design_system/build" />
+      <excludeFolder url="file://$MODULE_DIR$/projonmo_cricket_tournament_management_system/packages/pcl_domain/.dart_tool" />
+      <excludeFolder url="file://$MODULE_DIR$/projonmo_cricket_tournament_management_system/packages/pcl_domain/.pub" />
+      <excludeFolder url="file://$MODULE_DIR$/projonmo_cricket_tournament_management_system/packages/pcl_domain/build" />
+      <excludeFolder url="file://$MODULE_DIR$/projonmo_cricket_tournament_management_system/packages/pcl_localization/.dart_tool" />
+      <excludeFolder url="file://$MODULE_DIR$/projonmo_cricket_tournament_management_system/packages/pcl_localization/.pub" />
+      <excludeFolder url="file://$MODULE_DIR$/projonmo_cricket_tournament_management_system/packages/pcl_localization/build" />
+    </content>
+    <orderEntry type="inheritedJdk" />
+    <orderEntry type="sourceFolder" forTests="false" />
+  </component>
+</module>

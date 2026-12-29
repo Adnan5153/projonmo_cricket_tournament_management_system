@@ -18,6 +18,7 @@ import {
   CreateTeamDto,
   UpdatePlayerDto,
   UpdateTeamDto,
+  UploadPlayerPhotoDto,
 } from './dto/teams.dto';
 import { TeamsService } from './teams.service';
 
@@ -70,6 +71,21 @@ export class TeamsController {
     @Body() dto: UpdatePlayerDto,
   ) {
     return this.teamsService.updatePlayer(playerId, dto);
+  }
+
+  @Post('players/:playerId/photo')
+  @ApiOperation({ summary: 'Upload player profile picture (PNG/JPEG, max 5 MB)' })
+  uploadPlayerPhoto(
+    @Param('playerId', ParseUUIDPipe) playerId: string,
+    @Body() dto: UploadPlayerPhotoDto,
+  ) {
+    return this.teamsService.uploadPlayerPhoto(playerId, dto);
+  }
+
+  @Delete('players/:playerId/photo')
+  @ApiOperation({ summary: 'Remove player profile picture' })
+  removePlayerPhoto(@Param('playerId', ParseUUIDPipe) playerId: string) {
+    return this.teamsService.removePlayerPhoto(playerId);
   }
 
   @Post('tournaments/:tournamentId/teams/:teamId/roster')

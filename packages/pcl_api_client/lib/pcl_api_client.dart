@@ -510,6 +510,23 @@ class PclApiClient {
         },
       );
 
+  Future<Map<String, dynamic>> uploadPlayerPhoto({
+    required String playerId,
+    required String mimeType,
+    required String dataBase64,
+  }) =>
+      postJson(
+        '/api/v1/players/$playerId/photo',
+        authenticated: true,
+        body: {
+          'mimeType': mimeType,
+          'dataBase64': dataBase64,
+        },
+      );
+
+  Future<void> removePlayerPhoto(String playerId) =>
+      deleteJson('/api/v1/players/$playerId/photo');
+
   Future<Map<String, dynamic>> addRosterMember({
     required String tournamentId,
     required String teamId,

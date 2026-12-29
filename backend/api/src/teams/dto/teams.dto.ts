@@ -3,6 +3,7 @@ import { PlayerRole } from '@prisma/client';
 import {
   IsBoolean,
   IsEnum,
+  IsIn,
   IsInt,
   IsOptional,
   IsString,
@@ -172,4 +173,15 @@ export class AddRosterMemberDto {
   @IsOptional()
   @IsBoolean()
   isKeeper?: boolean;
+}
+
+export class UploadPlayerPhotoDto {
+  @ApiProperty({ enum: ['image/png', 'image/jpeg'] })
+  @IsIn(['image/png', 'image/jpeg'])
+  mimeType!: 'image/png' | 'image/jpeg';
+
+  @ApiProperty({ description: 'Base64-encoded PNG or JPEG profile picture (max 5 MB)' })
+  @IsString()
+  @MinLength(16)
+  dataBase64!: string;
 }

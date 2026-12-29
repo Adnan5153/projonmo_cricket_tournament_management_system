@@ -15,6 +15,8 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+          flutter-version: '3.44.4'
+          cache: true
       - name: pcl_domain
         run: cd packages/pcl_domain && dart pub get && dart analyze && dart test
       - name: pcl_api_client
@@ -32,10 +34,24 @@ jobs:
         app: [super_admin, tournament_admin, spectator]
     steps:
       - uses: actions/checkout@v4
+      - name: Check if ${{ matrix.app }} is present in root repo
+        id: check
+        run: |
+          if [ -f "apps/${{ matrix.app }}/pubspec.yaml" ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::apps/${{ matrix.app }} is tracked in a separate repository; skipping root monorepo build."
+          fi
       - uses: subosito/flutter-action@v2
+        if: steps.check.outputs.exists == 'true'
         with:
           channel: stable
+          flutter-version: '3.44.4'
+          cache: true
       - name: Analyze and test ${{ matrix.app }}
+        if: steps.check.outputs.exists == 'true'
         run: cd apps/${{ matrix.app }} && flutter pub get && flutter analyze && flutter test
       - name: Build debug APK (${{ matrix.app }})
+        if: steps.check.outputs.exists == 'true'
         run: cd apps/${{ matrix.app }} && flutter build apk --debug

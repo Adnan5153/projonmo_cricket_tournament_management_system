@@ -1,0 +1,827 @@
+// =============================================================================
+// Projonmo Cricket League (PCL) — Phase 2 Draft Prisma Schema
+// STATUS: APPROVED & APPLIED TO `pcl-dev` (2026-12-26)
+//
+// Target DB: PostgreSQL 17 (Supabase `pcl-dev`, managed Postgres host ONLY)
+// Sole DB Connector: NestJS backend (`backend/api`) via Prisma.
+// Never expose DATABASE_URL / DIRECT_URL or Supabase keys to Flutter apps.
+//
+// Companion SQL constraints & Supabase RLS lock-down:
+//   database/prisma/constraints_and_rls.sql
+// =============================================================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL") // Supabase pooled connection (Transaction pooler, pgBouncer)
+  directUrl = env("DIRECT_URL")   // Supabase direct connection (migrations only)
+}
+
+// -----------------------------------------------------------------------------
+// ENUMS
+// -----------------------------------------------------------------------------
+
+enum UserRole {
+  SUPER_ADMIN
+  TOURNAMENT_ADMIN
+}
+
+enum UserStatus {
+  ACTIVE
+  SUSPENDED
+  DEACTIVATED
+}
+
+enum TournamentStatus {
+  UPCOMING
+  ONGOING
+  COMPLETED
+  ARCHIVED
+}
+
+enum TournamentFormat {
+  GROUP_KNOCKOUT_FINAL
+}
+
+enum StageType {
+  GROUP
+  KNOCKOUT
+  SEMI_FINAL
+  FINAL
+}
+
+enum PlayerRole {
+  BATTER
+  BOWLER
+  ALL_ROUNDER
+  WICKETKEEPER
+}
+
+enum MatchStatus {
+  UPCOMING
+  LIVE
+  COMPLETED
+  ABANDONED
+  CANCELLED
+}
+
+enum TossDecision {
+  BAT
+  BOWL
+}
+
+enum InningsStatus {
+  NOT_STARTED
+  IN_PROGRESS
+  COMPLETED
+}
+
+enum ExtraType {
+  WIDE
+  NO_BALL
+  BYE
+  LEG_BYE
+  PENALTY
+}
+
+enum DismissalType {
+  BOWLED
+  CAUGHT
+  LBW
+  RUN_OUT
+  STUMPED
+  HIT_WICKET
+  RETIRED_OUT
+  RETIRED_HURT
+  OBSTRUCTING_THE_FIELD
+  TIMED_OUT
+}
+
+enum MatchResultType {
+  WIN_BY_RUNS
+  WIN_BY_WICKETS
+  TIE_SUPER_OVER
+  TIE_ADMIN_DECIDED
+  NO_RESULT
+  ABANDONED
+  WALKOVER
+}
+
+enum LanguageCode {
+  EN
+  BN
+}
+
+enum CommentarySource {
+  MANUAL_TEXT
+  VOICE_CONFIRMED
+}
+
+enum BroadcastStatus {
+  SCHEDULED
+  LIVE
+  ENDED
+  FAILED
+}
+
+enum ReplayStatus {
+  PROCESSING
+  READY
+  FAILED
+  REMOVED
+}
+
+enum NotificationEventType {
+  MATCH_STARTING_SOON
+  MATCH_STARTED
+  WICKET
+  MATCH_COMPLETED
+  FIXTURE_REMINDER
+  TOURNAMENT_ANNOUNCEMENT
+}
+
+// -----------------------------------------------------------------------------
+// 1. IDENTITY, ACCESS, SESSIONS & AUDIT (Self-Hosted NestJS Auth)
+// -----------------------------------------------------------------------------
+
+model User {
+  id           String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  email        String     @unique @db.VarChar(255)
+  fullName     String     @map("full_name") @db.VarChar(160)
+  passwordHash String     @map("password_hash") // Argon2id hash — NEVER plaintext
+  role         UserRole
+  status       UserStatus @default(ACTIVE)
+  lastLoginAt  DateTime?  @map("last_login_at") @db.Timestamptz(6)
+  createdAt    DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime   @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  refreshTokens         RefreshToken[]
+  tournamentAssignments TournamentAdminAssignment[]
+  assignedByMe          TournamentAdminAssignment[] @relation("AssignedByUser")
+  recordedDeliveries    Delivery[]                  @relation("DeliveryRecordedBy")
+  correctedDeliveries   Delivery[]                  @relation("DeliveryCorrectedBy")
+  manualAdjustments     ManualScoreAdjustment[]
+  commentaries          Commentary[]
+  finalizedResults      MatchResult[]
+  announcements         Announcement[]
+  auditEvents           AuditEvent[]
+  qualifications        QualificationSelection[]
+  startedBroadcasts     Broadcast[]
+
+  @@index([role, status])
+  @@map("users")
+}
+
+model RefreshToken {
+  id         String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId     String    @map("user_id") @db.Uuid
+  tokenHash  String    @unique @map("token_hash") // SHA-256 hash of opaque token
+  familyId   String    @map("family_id") @db.Uuid // Detects refresh-token reuse
+  expiresAt  DateTime  @map("expires_at") @db.Timestamptz(6)
+  revokedAt  DateTime? @map("revoked_at") @db.Timestamptz(6)
+  replacedBy String?   @map("replaced_by") @db.Uuid
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, revokedAt])
+  @@index([familyId])
+  @@index([expiresAt])
+  @@map("refresh_tokens")
+}
+
+model Permission {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  key         String   @unique @db.VarChar(80) // e.g. 'scoring.record', 'delivery.correct'
+  description String   @db.VarChar(255)
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  assignments AdminPermissionAssignment[]
+
+  @@map("permissions")
+}
+
+model TournamentAdminAssignment {
+  id               String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tournamentId     String   @map("tournament_id") @db.Uuid
+  userId           String   @map("user_id") @db.Uuid
+  assignedByUserId String?  @map("assigned_by_user_id") @db.Uuid
+  isActive         Boolean  @default(true) @map("is_active")
+  createdAt        DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tournament  Tournament                  @relation(fields: [tournamentId], references: [id], onDelete: Cascade)
+  user        User                        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  assignedBy  User?                       @relation("AssignedByUser", fields: [assignedByUserId], references: [id], onDelete: SetNull)
+  permissions AdminPermissionAssignment[]
+
+  @@unique([tournamentId, userId])
+  @@index([userId, isActive])
+  @@map("tournament_admin_assignments")
+}
+
+model AdminPermissionAssignment {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  assignmentId String   @map("assignment_id") @db.Uuid
+  permissionId String   @map("permission_id") @db.Uuid
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  assignment TournamentAdminAssignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  permission Permission                @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@unique([assignmentId, permissionId])
+  @@map("admin_permission_assignments")
+}
+
+model AuditEvent {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tournamentId String?  @map("tournament_id") @db.Uuid
+  matchId      String?  @map("match_id") @db.Uuid
+  actorUserId  String?  @map("actor_user_id") @db.Uuid
+  action       String   @db.VarChar(100) // e.g. 'DELIVERY_CORRECTED', 'PERMISSION_UPDATED'
+  entityType   String   @map("entity_type") @db.VarChar(60)
+  entityId     String   @map("entity_id") @db.Uuid
+  reason       String?  @db.VarChar(500)
+  beforeJson   Json?    @map("before_json")
+  afterJson    Json?    @map("after_json")
+  occurredAt   DateTime @default(now()) @map("occurred_at") @db.Timestamptz(6)
+
+  tournament Tournament? @relation(fields: [tournamentId], references: [id], onDelete: SetNull)
+  match      Match?      @relation(fields: [matchId], references: [id], onDelete: SetNull)
+  actor      User?       @relation(fields: [actorUserId], references: [id], onDelete: SetNull)
+
+  @@index([tournamentId, occurredAt(sort: Desc)])
+  @@index([matchId, occurredAt(sort: Desc)])
+  @@index([entityType, entityId])
+  @@map("audit_events")
+}
+
+// -----------------------------------------------------------------------------
+// 2. TOURNAMENT STRUCTURE & ANNOUNCEMENTS
+// -----------------------------------------------------------------------------
+
+model Tournament {
+  id                  String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name                String           @db.VarChar(180)
+  slug                String           @unique @db.VarChar(180)
+  description         String?          @db.Text
+  organizerName       String?          @map("organizer_name") @db.VarChar(160)
+  logoUrl             String?          @map("logo_url") @db.VarChar(500)
+  coverImageUrl       String?          @map("cover_image_url") @db.VarChar(500)
+  startDate           DateTime?        @map("start_date") @db.Date
+  endDate             DateTime?        @map("end_date") @db.Date
+  venuesJson          Json?            @map("venues_json")
+  format              TournamentFormat @default(GROUP_KNOCKOUT_FINAL)
+  defaultOvers        Int              @default(20) @map("default_overs")
+  defaultInningsCount Int              @default(2) @map("default_innings_count")
+  rulesJson           Json?            @map("rules_json") // powerplay, maxOversPerBowler, superOver, freeHit, etc.
+  status              TournamentStatus @default(UPCOMING)
+  isPublic            Boolean          @default(false) @map("is_public")
+  createdAt           DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt           DateTime         @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  adminAssignments TournamentAdminAssignment[]
+  stages           TournamentStage[]
+  groups           Group[]
+  qualifications   QualificationSelection[]
+  teams            Team[]
+  matches          Match[]
+  announcements    Announcement[]
+  auditEvents      AuditEvent[]
+  notifications    NotificationEvent[]
+
+  @@index([status, isPublic])
+  @@map("tournaments")
+}
+
+model TournamentStage {
+  id           String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tournamentId String    @map("tournament_id") @db.Uuid
+  name         String    @db.VarChar(100)
+  stageType    StageType @map("stage_type")
+  displayOrder Int       @map("display_order")
+  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  tournament     Tournament               @relation(fields: [tournamentId], references: [id], onDelete: Cascade)
+  groups         Group[]
+  qualifications QualificationSelection[]
+  matches        Match[]
+
+  // Composite uniqueness enables cross-tournament FK enforcement
+  @@unique([id, tournamentId])
+  @@unique([tournamentId, displayOrder])
+  @@map("tournament_stages")
+}
+
+model Group {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tournamentId String   @map("tournament_id") @db.Uuid
+  stageId      String   @map("stage_id") @db.Uuid
+  name         String   @db.VarChar(80) // e.g. 'Group A'
+  displayOrder Int      @default(0) @map("display_order")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  tournament Tournament      @relation(fields: [tournamentId], references: [id], onDelete: Cascade)
+  stage      TournamentStage @relation(fields: [stageId, tournamentId], references: [id, tournamentId], onDelete: Cascade)
+  teams      GroupTeam[]
+  matches    Match[]
+
+  @@unique([id, tournamentId])
+  @@unique([tournamentId, stageId, name])
+  @@map("groups")
+}
+
+model GroupTeam {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tournamentId String   @map("tournament_id") @db.Uuid
+  groupId      String   @map("group_id") @db.Uuid
+  teamId       String   @map("team_id") @db.Uuid
+  displayOrder Int      @default(0) @map("display_order")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  group Group @relation(fields: [groupId, tournamentId], references: [id, tournamentId], onDelete: Cascade)
+  team  Team  @relation(fields: [teamId, tournamentId], references: [id, tournamentId], onDelete: Cascade)
+
+  @@unique([groupId, teamId])
+  @@index([tournamentId, groupId])
+  @@map("group_teams")
+}
+
+model QualificationSelection {
+  id               String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tournamentId     String   @map("tournament_id") @db.Uuid
+  targetStageId    String   @map("target_stage_id") @db.Uuid
+  teamId           String   @map("team_id") @db.Uuid
+  selectedByUserId String?  @map("selected_by_user_id") @db.Uuid
+  notes            String?  @db.VarChar(400)
+  selectedAt       DateTime @default(now()) @map("selected_at") @db.Timestamptz(6)
+
+  tournament  Tournament      @relation(fields: [tournamentId], references: [id], onDelete: Cascade)
+  targetStage TournamentStage @relation(fields: [targetStageId, tournamentId], references: [id, tournamentId], onDelete: Cascade)
+  team        Team            @relation(fields: [teamId, tournamentId], references: [id, tournamentId], onDelete: Cascade)
+  selectedBy  User?           @relation(fields: [selectedByUserId], references: [id], onDelete: SetNull)
+
+  @@unique([tournamentId, targetStageId, teamId])
+  @@map("qualification_selections")
+}
+
+model Announcement {
+  id              String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tournamentId    String    @map("tournament_id") @db.Uuid
+  createdByUserId String?   @map("created_by_user_id") @db.Uuid
+  titleEn         String    @map("title_en") @db.VarChar(200)
+  titleBn         String?   @map("title_bn") @db.VarChar(200)
+  bodyEn          String    @map("body_en") @db.Text
+  bodyBn          String?   @map("body_bn") @db.Text
+  publishedAt     DateTime? @map("published_at") @db.Timestamptz(6)
+  createdAt       DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  tournament Tournament @relation(fields: [tournamentId], references: [id], onDelete: Cascade)
+  createdBy  User?      @relation(fields: [createdByUserId], references: [id], onDelete: SetNull)
+
+  @@index([tournamentId, publishedAt(sort: Desc)])
+  @@map("announcements")
+}
+
+// -----------------------------------------------------------------------------
+// 3. TEAMS, PLAYERS & ROSTERS
+// -----------------------------------------------------------------------------
+
+model Team {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tournamentId String   @map("tournament_id") @db.Uuid
+  name         String   @db.VarChar(140)
+  shortName    String   @map("short_name") @db.VarChar(12)
+  logoUrl      String?  @map("logo_url") @db.VarChar(500)
+  description  String?  @db.Text
+  accentColor  String?  @map("accent_color") @db.VarChar(16)
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tournament     Tournament               @relation(fields: [tournamentId], references: [id], onDelete: Cascade)
+  roster         TeamPlayer[]
+  groupMembers   GroupTeam[]
+  qualifications QualificationSelection[]
+  matchesAsA     Match[]                  @relation("MatchTeamA")
+  matchesAsB     Match[]                  @relation("MatchTeamB")
+  tossWins       Toss[]
+  battingInnings Innings[]                @relation("InningsBattingTeam")
+  bowlingInnings Innings[]                @relation("InningsBowlingTeam")
+  wonResults     MatchResult[]
+  playingXi      PlayingXiEntry[]
+
+  @@unique([id, tournamentId])
+  @@unique([tournamentId, name])
+  @@index([tournamentId])
+  @@map("teams")
+}
+
+model Player {
+  id           String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  fullName     String     @map("full_name") @db.VarChar(160)
+  fullNameBn   String?    @map("full_name_bn") @db.VarChar(160)
+  photoUrl     String?    @map("photo_url") @db.VarChar(500)
+  battingStyle String?    @map("batting_style") @db.VarChar(60)
+  bowlingStyle String?    @map("bowling_style") @db.VarChar(60)
+  playingRole  PlayerRole @map("playing_role")
+  createdAt    DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime   @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  rosters             TeamPlayer[]
+  playingXi           PlayingXiEntry[]
+  inningsOpener1      Innings[]                @relation("InningsOpeningBatter1")
+  inningsOpener2      Innings[]                @relation("InningsOpeningBatter2")
+  inningsOpenBowler   Innings[]                @relation("InningsOpeningBowler")
+  deliveriesStriker   Delivery[]               @relation("DeliveryStriker")
+  deliveriesNonStrike Delivery[]               @relation("DeliveryNonStriker")
+  deliveriesBowler    Delivery[]               @relation("DeliveryBowler")
+  wicketsDismissed    Wicket[]                 @relation("WicketDismissedBatter")
+  wicketsFielder      Wicket[]                 @relation("WicketFielder")
+  wicketsIncoming     Wicket[]                 @relation("WicketIncomingBatter")
+  potmResults         MatchResult[]
+  performances        PlayerMatchPerformance[]
+
+  @@map("players")
+}
+
+// Effective dates keep schema ready for deferred v1.1 admin-only roster reassignment (C-04)
+model TeamPlayer {
+  id           String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tournamentId String    @map("tournament_id") @db.Uuid
+  teamId       String    @map("team_id") @db.Uuid
+  playerId     String    @map("player_id") @db.Uuid
+  jerseyNumber Int?      @map("jersey_number")
+  isCaptain    Boolean   @default(false) @map("is_captain")
+  isKeeper     Boolean   @default(false) @map("is_keeper")
+  isActive     Boolean   @default(true) @map("is_active")
+  joinedAt     DateTime  @default(now()) @map("joined_at") @db.Timestamptz(6)
+  leftAt       DateTime? @map("left_at") @db.Timestamptz(6)
+
+  team   Team   @relation(fields: [teamId, tournamentId], references: [id, tournamentId], onDelete: Cascade)
+  player Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@index([tournamentId, teamId, isActive])
+  @@index([playerId])
+  @@map("team_players")
+}
+
+// -----------------------------------------------------------------------------
+// 4. MATCHES, TOSS, PLAYING XI & INNINGS
+// -----------------------------------------------------------------------------
+
+model Match {
+  id                String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tournamentId      String      @map("tournament_id") @db.Uuid
+  stageId           String      @map("stage_id") @db.Uuid
+  groupId           String?     @map("group_id") @db.Uuid
+  teamAId           String      @map("team_a_id") @db.Uuid
+  teamBId           String      @map("team_b_id") @db.Uuid
+  matchNumber       Int?        @map("match_number")
+  venue             String      @db.VarChar(200)
+  scheduledAt       DateTime    @map("scheduled_at") @db.Timestamptz(6)
+  oversPerInnings   Int         @map("overs_per_innings")
+  inningsCount      Int         @default(2) @map("innings_count")
+  powerplayOvers    Int?        @map("powerplay_overs")
+  maxOversPerBowler Int?        @map("max_overs_per_bowler")
+  rulesJson         Json?       @map("rules_json") // superOverEnabled, freeHitOnNoBall, etc.
+  status            MatchStatus @default(UPCOMING)
+  setupCompletedAt  DateTime?   @map("setup_completed_at") @db.Timestamptz(6)
+  startedAt         DateTime?   @map("started_at") @db.Timestamptz(6)
+  completedAt       DateTime?   @map("completed_at") @db.Timestamptz(6)
+  createdAt         DateTime    @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime    @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tournament    Tournament               @relation(fields: [tournamentId], references: [id], onDelete: Cascade)
+  stage         TournamentStage          @relation(fields: [stageId, tournamentId], references: [id, tournamentId], onDelete: Restrict)
+  group         Group?                   @relation(fields: [groupId, tournamentId], references: [id, tournamentId], onDelete: Restrict)
+  teamA         Team                     @relation("MatchTeamA", fields: [teamAId, tournamentId], references: [id, tournamentId], onDelete: Restrict)
+  teamB         Team                     @relation("MatchTeamB", fields: [teamBId, tournamentId], references: [id, tournamentId], onDelete: Restrict)
+  toss          Toss?
+  playingXi     PlayingXiEntry[]
+  innings       Innings[]
+  commentaries  Commentary[]
+  result        MatchResult?
+  performances  PlayerMatchPerformance[]
+  broadcasts    Broadcast[]
+  auditEvents   AuditEvent[]
+  notifications NotificationEvent[]
+
+  @@unique([id, tournamentId])
+  @@index([tournamentId, status, scheduledAt])
+  @@index([status, scheduledAt])
+  @@map("matches")
+}
+
+model Toss {
+  id           String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tournamentId String       @map("tournament_id") @db.Uuid
+  matchId      String       @unique @map("match_id") @db.Uuid
+  winnerTeamId String       @map("winner_team_id") @db.Uuid
+  decision     TossDecision
+  recordedAt   DateTime     @default(now()) @map("recorded_at") @db.Timestamptz(6)
+
+  match      Match @relation(fields: [matchId, tournamentId], references: [id, tournamentId], onDelete: Cascade)
+  winnerTeam Team  @relation(fields: [winnerTeamId, tournamentId], references: [id, tournamentId], onDelete: Restrict)
+
+  @@unique([matchId, tournamentId])
+  @@map("tosses")
+}
+
+model PlayingXiEntry {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tournamentId String   @map("tournament_id") @db.Uuid
+  matchId      String   @map("match_id") @db.Uuid
+  teamId       String   @map("team_id") @db.Uuid
+  playerId     String   @map("player_id") @db.Uuid
+  battingOrder Int?     @map("batting_order")
+  isCaptain    Boolean  @default(false) @map("is_captain")
+  isKeeper     Boolean  @default(false) @map("is_keeper")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  match  Match  @relation(fields: [matchId, tournamentId], references: [id, tournamentId], onDelete: Cascade)
+  team   Team   @relation(fields: [teamId, tournamentId], references: [id, tournamentId], onDelete: Restrict)
+  player Player @relation(fields: [playerId], references: [id], onDelete: Restrict)
+
+  @@unique([matchId, playerId])
+  @@index([matchId, teamId])
+  @@map("playing_xi_entries")
+}
+
+model Innings {
+  id               String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tournamentId     String        @map("tournament_id") @db.Uuid
+  matchId          String        @map("match_id") @db.Uuid
+  inningsNumber    Int           @map("innings_number") // 1, 2, or 3+ for Super Over
+  isSuperOver      Boolean       @default(false) @map("is_super_over")
+  battingTeamId    String        @map("batting_team_id") @db.Uuid
+  bowlingTeamId    String        @map("bowling_team_id") @db.Uuid
+  openingBatter1Id String?       @map("opening_batter1_id") @db.Uuid
+  openingBatter2Id String?       @map("opening_batter2_id") @db.Uuid
+  openingBowlerId  String?       @map("opening_bowler_id") @db.Uuid
+  maxOvers         Int           @map("max_overs")
+  targetRuns       Int?          @map("target_runs")
+  // Derived projection fields (ALWAYS recomputed transactionally from deliveries + adjustments)
+  totalRuns        Int           @default(0) @map("total_runs")
+  totalWickets     Int           @default(0) @map("total_wickets")
+  legalBalls       Int           @default(0) @map("legal_balls")
+  extrasTotal      Int           @default(0) @map("extras_total")
+  extrasWides      Int           @default(0) @map("extras_wides")
+  extrasNoBalls    Int           @default(0) @map("extras_no_balls")
+  extrasByes       Int           @default(0) @map("extras_byes")
+  extrasLegByes    Int           @default(0) @map("extras_leg_byes")
+  extrasPenalty    Int           @default(0) @map("extras_penalty")
+  status           InningsStatus @default(NOT_STARTED)
+  version          Int           @default(0) // Optimistic concurrency + WS sequence sync
+  startedAt        DateTime?     @map("started_at") @db.Timestamptz(6)
+  completedAt      DateTime?     @map("completed_at") @db.Timestamptz(6)
+
+  match             Match                   @relation(fields: [matchId, tournamentId], references: [id, tournamentId], onDelete: Cascade)
+  battingTeam       Team                    @relation("InningsBattingTeam", fields: [battingTeamId, tournamentId], references: [id, tournamentId], onDelete: Restrict)
+  bowlingTeam       Team                    @relation("InningsBowlingTeam", fields: [bowlingTeamId, tournamentId], references: [id, tournamentId], onDelete: Restrict)
+  openingBatter1    Player?                 @relation("InningsOpeningBatter1", fields: [openingBatter1Id], references: [id], onDelete: Restrict)
+  openingBatter2    Player?                 @relation("InningsOpeningBatter2", fields: [openingBatter2Id], references: [id], onDelete: Restrict)
+  openingBowler     Player?                 @relation("InningsOpeningBowler", fields: [openingBowlerId], references: [id], onDelete: Restrict)
+  deliveries        Delivery[]
+  manualAdjustments ManualScoreAdjustment[]
+  commentaries      Commentary[]
+  performances      PlayerMatchPerformance[]
+
+  @@unique([id, matchId])
+  @@unique([matchId, inningsNumber])
+  @@index([matchId, status])
+  @@map("innings")
+}
+
+// -----------------------------------------------------------------------------
+// 5. AUTHORITATIVE SCORING ENGINE, WICKETS, ADJUSTMENTS, COMMENTARY & RESULTS
+// -----------------------------------------------------------------------------
+
+model Delivery {
+  id                String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  inningsId         String     @map("innings_id") @db.Uuid
+  matchId           String     @map("match_id") @db.Uuid
+  sequenceNo        Int        @map("sequence_no") // Monotonic ordered ball event per innings
+  idempotencyKey    String     @map("idempotency_key") @db.VarChar(120) // Prevents duplicates / future offline retry (C-05)
+  overNumber        Int        @map("over_number") // 0-indexed over derived during calculation
+  ballInOver        Int        @map("ball_in_over") // Legal ball count within over (1..6)
+  strikerId         String     @map("striker_id") @db.Uuid
+  nonStrikerId      String     @map("non_striker_id") @db.Uuid
+  bowlerId          String     @map("bowler_id") @db.Uuid
+  runsOffBat        Int        @default(0) @map("runs_off_bat")
+  extraType         ExtraType? @map("extra_type")
+  extraRuns         Int        @default(0) @map("extra_runs")
+  isLegalBall       Boolean    @map("is_legal_ball")
+  isFreeHit         Boolean    @default(false) @map("is_free_hit")
+  isVoided          Boolean    @default(false) @map("is_voided")
+  correctionNote    String?    @map("correction_note") @db.VarChar(500)
+  recordedByUserId  String?    @map("recorded_by_user_id") @db.Uuid
+  correctedByUserId String?    @map("corrected_by_user_id") @db.Uuid
+  recordedAt        DateTime   @default(now()) @map("recorded_at") @db.Timestamptz(6)
+  correctedAt       DateTime?  @map("corrected_at") @db.Timestamptz(6)
+
+  innings     Innings      @relation(fields: [inningsId, matchId], references: [id, matchId], onDelete: Cascade)
+  striker     Player       @relation("DeliveryStriker", fields: [strikerId], references: [id], onDelete: Restrict)
+  nonStriker  Player       @relation("DeliveryNonStriker", fields: [nonStrikerId], references: [id], onDelete: Restrict)
+  bowler      Player       @relation("DeliveryBowler", fields: [bowlerId], references: [id], onDelete: Restrict)
+  recordedBy  User?        @relation("DeliveryRecordedBy", fields: [recordedByUserId], references: [id], onDelete: SetNull)
+  correctedBy User?        @relation("DeliveryCorrectedBy", fields: [correctedByUserId], references: [id], onDelete: SetNull)
+  wicket      Wicket?
+  commentary  Commentary[]
+
+  @@unique([inningsId, idempotencyKey])
+  @@index([inningsId, sequenceNo])
+  @@index([matchId, recordedAt(sort: Desc)])
+  @@map("deliveries")
+}
+
+model Wicket {
+  id                String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  deliveryId        String        @unique @map("delivery_id") @db.Uuid
+  dismissalType     DismissalType @map("dismissal_type")
+  dismissedBatterId String        @map("dismissed_batter_id") @db.Uuid
+  fielderId         String?       @map("fielder_id") @db.Uuid
+  incomingBatterId  String?       @map("incoming_batter_id") @db.Uuid
+  fallOrder         Int           @map("fall_order") // 1..10
+  teamScoreAtFall   Int           @map("team_score_at_fall")
+  oversTextAtFall   String        @map("overs_text_at_fall") @db.VarChar(12)
+  createdAt         DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  delivery        Delivery @relation(fields: [deliveryId], references: [id], onDelete: Cascade)
+  dismissedBatter Player   @relation("WicketDismissedBatter", fields: [dismissedBatterId], references: [id], onDelete: Restrict)
+  fielder         Player?  @relation("WicketFielder", fields: [fielderId], references: [id], onDelete: Restrict)
+  incomingBatter  Player?  @relation("WicketIncomingBatter", fields: [incomingBatterId], references: [id], onDelete: Restrict)
+
+  @@map("wickets")
+}
+
+// Explicitly separated from deliveries — never fabricates ball-by-ball history!
+model ManualScoreAdjustment {
+  id              String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  inningsId       String   @map("innings_id") @db.Uuid
+  matchId         String   @map("match_id") @db.Uuid
+  runsDelta       Int      @default(0) @map("runs_delta")
+  wicketsDelta    Int      @default(0) @map("wickets_delta")
+  legalBallsDelta Int      @default(0) @map("legal_balls_delta")
+  reason          String   @db.VarChar(500)
+  createdByUserId String?  @map("created_by_user_id") @db.Uuid
+  createdAt       DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  innings   Innings @relation(fields: [inningsId, matchId], references: [id, matchId], onDelete: Cascade)
+  createdBy User?   @relation(fields: [createdByUserId], references: [id], onDelete: SetNull)
+
+  @@index([inningsId, createdAt])
+  @@map("manual_score_adjustments")
+}
+
+model Commentary {
+  id           String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  matchId      String           @map("match_id") @db.Uuid
+  inningsId    String?          @map("innings_id") @db.Uuid
+  deliveryId   String?          @map("delivery_id") @db.Uuid
+  authorUserId String?          @map("author_user_id") @db.Uuid
+  language     LanguageCode     @default(EN)
+  source       CommentarySource @default(MANUAL_TEXT)
+  body         String           @db.Text
+  isPublished  Boolean          @default(false) @map("is_published")
+  publishedAt  DateTime?        @map("published_at") @db.Timestamptz(6)
+  createdAt    DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime         @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  match    Match     @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  innings  Innings?  @relation(fields: [inningsId], references: [id], onDelete: Cascade)
+  delivery Delivery? @relation(fields: [deliveryId], references: [id], onDelete: SetNull)
+  author   User?     @relation(fields: [authorUserId], references: [id], onDelete: SetNull)
+
+  @@index([matchId, isPublished, createdAt(sort: Desc)])
+  @@map("commentaries")
+}
+
+model MatchResult {
+  id                String          @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tournamentId      String          @map("tournament_id") @db.Uuid
+  matchId           String          @unique @map("match_id") @db.Uuid
+  winnerTeamId      String?         @map("winner_team_id") @db.Uuid
+  resultType        MatchResultType @map("result_type")
+  marginText        String?         @map("margin_text") @db.VarChar(200)
+  playerOfTheMatchId String?        @map("player_of_the_match_id") @db.Uuid
+  resolutionNote    String?         @map("resolution_note") @db.VarChar(500)
+  finalizedByUserId String?         @map("finalized_by_user_id") @db.Uuid
+  finalizedAt       DateTime        @default(now()) @map("finalized_at") @db.Timestamptz(6)
+
+  match            Match   @relation(fields: [matchId, tournamentId], references: [id, tournamentId], onDelete: Cascade)
+  winnerTeam       Team?   @relation(fields: [winnerTeamId, tournamentId], references: [id, tournamentId], onDelete: Restrict)
+  playerOfTheMatch Player? @relation(fields: [playerOfTheMatchId], references: [id], onDelete: SetNull)
+  finalizedBy      User?   @relation(fields: [finalizedByUserId], references: [id], onDelete: SetNull)
+
+  @@unique([matchId, tournamentId])
+  @@map("match_results")
+}
+
+// Derived projection recomputed strictly by backend scoring engine
+model PlayerMatchPerformance {
+  id              String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  matchId         String   @map("match_id") @db.Uuid
+  inningsId       String   @map("innings_id") @db.Uuid
+  playerId        String   @map("player_id") @db.Uuid
+  // Batting
+  battingRuns     Int      @default(0) @map("batting_runs")
+  ballsFaced      Int      @default(0) @map("balls_faced")
+  fours           Int      @default(0)
+  sixes           Int      @default(0)
+  isOut           Boolean  @default(false) @map("is_out")
+  dismissalText   String?  @map("dismissal_text") @db.VarChar(180)
+  // Bowling
+  ballsBowled     Int      @default(0) @map("balls_bowled")
+  maidens         Int      @default(0)
+  runsConceded    Int      @default(0) @map("runs_conceded")
+  wicketsTaken    Int      @default(0) @map("wickets_taken")
+  widesConceded   Int      @default(0) @map("wides_conceded")
+  noBallsConceded Int      @default(0) @map("no_balls_conceded")
+  updatedAt       DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  match   Match   @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  innings Innings @relation(fields: [inningsId, matchId], references: [id, matchId], onDelete: Cascade)
+  player  Player  @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@unique([inningsId, playerId])
+  @@index([playerId])
+  @@index([matchId])
+  @@map("player_match_performances")
+}
+
+// -----------------------------------------------------------------------------
+// 6. BROADCASTS, REPLAYS & ACCOUNT-FREE NOTIFICATIONS
+// -----------------------------------------------------------------------------
+
+model Broadcast {
+  id                String          @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  matchId           String          @map("match_id") @db.Uuid
+  startedByUserId   String?         @map("started_by_user_id") @db.Uuid
+  provider          String          @db.VarChar(60) // Provider-independent identifier (TBD)
+  providerStreamId  String          @map("provider_stream_id") @db.VarChar(200)
+  playbackUrl       String?         @map("playback_url") @db.VarChar(500)
+  status            BroadcastStatus @default(SCHEDULED)
+  startedAt         DateTime?       @map("started_at") @db.Timestamptz(6)
+  endedAt           DateTime?       @map("ended_at") @db.Timestamptz(6)
+  createdAt         DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  match     Match    @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  startedBy User?    @relation(fields: [startedByUserId], references: [id], onDelete: SetNull)
+  replays   Replay[]
+
+  @@index([matchId, status])
+  @@map("broadcasts")
+}
+
+model Replay {
+  id                String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  broadcastId       String       @map("broadcast_id") @db.Uuid
+  providerAssetId   String       @map("provider_asset_id") @db.VarChar(200)
+  playbackUrl       String?      @map("playback_url") @db.VarChar(500)
+  durationSeconds   Int?         @map("duration_seconds")
+  status            ReplayStatus @default(PROCESSING)
+  availableAt       DateTime?    @map("available_at") @db.Timestamptz(6)
+  createdAt         DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  broadcast Broadcast @relation(fields: [broadcastId], references: [id], onDelete: Cascade)
+
+  @@index([broadcastId, status])
+  @@map("replays")
+}
+
+model NotificationEvent {
+  id           String                @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tournamentId String?               @map("tournament_id") @db.Uuid
+  matchId      String?               @map("match_id") @db.Uuid
+  eventType    NotificationEventType @map("event_type")
+  dedupeKey    String                @unique @map("dedupe_key") @db.VarChar(180)
+  payloadJson  Json                  @map("payload_json")
+  sentAt       DateTime?             @map("sent_at") @db.Timestamptz(6)
+  createdAt    DateTime              @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  tournament Tournament? @relation(fields: [tournamentId], references: [id], onDelete: SetNull)
+  match      Match?      @relation(fields: [matchId], references: [id], onDelete: SetNull)
+
+  @@index([matchId, eventType])
+  @@map("notification_events")
+}
+
+// Account-free spectator subscriptions (no user_id required!)
+// One Android device may subscribe to multiple match/tournament topics.
+model DeviceSubscription {
+  id          String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  deviceToken String       @map("device_token") @db.VarChar(512)
+  platform    String       @default("android") @db.VarChar(20)
+  topic       String       @db.VarChar(120) // e.g. 'match:{id}', 'tournament:{id}'
+  language    LanguageCode @default(EN)
+  isActive    Boolean      @default(true) @map("is_active")
+  createdAt   DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime     @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@unique([deviceToken, topic])
+  @@index([topic, isActive])
+  @@map("device_subscriptions")
+}

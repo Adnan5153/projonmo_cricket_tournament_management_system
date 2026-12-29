@@ -1,0 +1,18 @@
+name: pcl_design_system
+description: Shared Modern Sports Hybrid design tokens, Light/Dark themes, and reusable widgets for PCL Android apps.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.8.0
+  flutter: '>=3.29.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  google_fonts: ^6.2.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0

@@ -487,7 +487,7 @@ The backend must own authoritative cricket scoring, validation, permissions, and
 
 Specific ORM, WebSocket library/adapter, hosting provider, authentication implementation, media/streaming provider, and notification provider remain open decisions unless separately approved. Selecting the core stack does not mean these components have already been implemented.
 
-## 21. Android and Flutter requirements
+## 22. Android and Flutter requirements
 
 - Deliver three separate Android applications: PCL Spectator, PCL Tournament Admin, and PCL Super Admin.
 - Build all three applications using Flutter and Dart.
@@ -498,7 +498,7 @@ Specific ORM, WebSocket library/adapter, hosting provider, authentication implem
 - The spectator app must allow public browsing without requiring an account. Admin apps require secure authentication.
 - iOS is not part of the currently confirmed delivery scope unless the product owner approves it later.
 
-## 22. Future-proofing
+## 23. Future-proofing
 
 Design the core architecture so it can later support additional cricket
 formats, tournament formats, analytics, rankings, organizers, broadcast
@@ -509,7 +509,7 @@ Offline scoring and synchronization are future considerations, not a
 confirmed initial requirement. If implemented, handle duplicate events
 and conflicting updates safely.
 
-## 23. AI development rules
+## 24. AI development rules
 
 When designing, implementing, debugging, or extending PCL:
 
@@ -543,7 +543,7 @@ When designing, implementing, debugging, or extending PCL:
 A visual design does not prove that its functionality has been
 implemented.
 
-## 24. Definition of product completeness
+## 25. Definition of product completeness
 
 The core product is complete only when these systems work together:
 multi-tournament management; Super Admin and Tournament Admin
@@ -561,7 +561,7 @@ manage the platform, Tournament Admins to operate assigned tournaments,
 and spectators to follow cricket without creating accounts. It combines
 tournament administration, teams, players, fixtures, live scoring,
 commentary, scorecards, statistics, live broadcasting, and replays in
-one unified application.**
+one unified platform (three separate Android applications).**
 
 This file is the canonical product reference for PCL design,
 development, testing, and approved feature extensions.
@@ -572,3 +572,4 @@ development, testing, and approved feature extensions.
 | Date | Change | Reason |
 |---|---|---|
 | 2026-12-25 | Confirmed Flutter/Dart, NestJS/Node.js/TypeScript, PostgreSQL, and WebSockets as the core PCL technology stack. | Product-owner technology decision. |
+| 2026-12-26 | Approved Phase 1 ADR (`docs/ADR_PHASE_1.md`): `C-01`–`C-07` resolutions, Prisma ORM, self-hosted NestJS Auth (`argon2id` + JWT + rotating refresh tokens), Socket.IO, Riverpod + `go_router`, and Android IDs `com.pcl.{superadmin,tournamentadmin,spectator}`. Normalized §21–§25 numbering and platform phrasing per `C-07`. | Product-owner Phase 1 approval. |

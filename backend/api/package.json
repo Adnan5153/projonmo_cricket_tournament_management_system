@@ -1,0 +1,52 @@
+{
+  "name": "@pcl/api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Projonmo Cricket League (PCL) shared NestJS backend API — sole PostgreSQL boundary & authoritative scoring engine.",
+  "scripts": {
+    "build": "nest build",
+    "typecheck": "tsc --noEmit",
+    "start": "nest start",
+    "start:dev": "nest start --watch",
+    "start:prod": "node dist/main.js",
+    "prisma:generate": "prisma generate --schema=../../database/prisma/schema.prisma",
+    "prisma:validate": "prisma validate --schema=../../database/prisma/schema.prisma",
+    "prisma:seed:permissions": "ts-node src/prisma/seed-permissions.ts",
+    "prisma:seed:super-admin": "ts-node src/prisma/seed-super-admin.ts",
+    "prisma:upsert:super-admin": "ts-node src/prisma/upsert-super-admin.ts",
+    "test": "jest",
+    "test:cov": "jest --coverage"
+  },
+  "dependencies": {
+    "@nestjs/common": "11.2.15",
+    "@nestjs/core": "11.2.15",
+    "@nestjs/jwt": "^11.0.2",
+    "@nestjs/platform-express": "11.2.15",
+    "@nestjs/platform-socket.io": "^11.2.15",
+    "@nestjs/swagger": "11.4.8",
+    "@nestjs/throttler": "^6.8.0",
+    "@nestjs/websockets": "^11.2.15",
+    "@prisma/client": "6.19.3",
+    "argon2": "^0.45.3",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.14.2",
+    "dotenv": "^17.2.2",
+    "helmet": "^8.1.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "socket.io": "^4.8.4",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@nestjs/cli": "^11.0.10",
+    "@nestjs/testing": "11.2.15",
+    "@types/express": "^5.0.3",
+    "@types/jest": "^29.5.14",
+    "@types/node": "^24.19.5",
+    "jest": "^29.7.0",
+    "prisma": "6.19.3",
+    "ts-jest": "^29.4.15",
+    "ts-node": "^10.9.2",
+    "typescript": "5.9.3"
+  }
+}

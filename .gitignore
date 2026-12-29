@@ -7,6 +7,7 @@
 node_modules/
 dist/
 coverage/
+backend/api/uploads/
 npm-debug.log*
 yarn-error.log*
 

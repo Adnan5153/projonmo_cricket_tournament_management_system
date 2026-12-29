@@ -1,0 +1,38 @@
+{
+  "description": "Canonical PCL cross-layer cricket scoring fixture (matches docs/DOMAIN_RULES.md).",
+  "scenarios": [
+    {
+      "id": "SC-01-strike-rotation-over",
+      "description": "Dot, 1, 2, 4, 6, 3 (odd on 6th legal ball keeps batter on strike for next over).",
+      "maxOvers": 20,
+      "deliveries": [
+        { "seq": 1, "runsOffBat": 0, "extraType": null, "extraRuns": 0 },
+        { "seq": 2, "runsOffBat": 1, "extraType": null, "extraRuns": 0 },
+        { "seq": 3, "runsOffBat": 2, "extraType": null, "extraRuns": 0 },
+        { "seq": 4, "runsOffBat": 4, "extraType": null, "extraRuns": 0 },
+        { "seq": 5, "runsOffBat": 6, "extraType": null, "extraRuns": 0 },
+        { "seq": 6, "runsOffBat": 3, "extraType": null, "extraRuns": 0 }
+      ],
+      "expected": { "totalRuns": 16, "legalBalls": 6, "oversText": "1.0", "crr": 16.0 }
+    },
+    {
+      "id": "SC-02-free-hit-carryover",
+      "description": "No-ball + 4 triggers free hit; subsequent wide carries free hit to next legal ball.",
+      "maxOvers": 20,
+      "deliveries": [
+        { "seq": 1, "runsOffBat": 4, "extraType": "NO_BALL", "extraRuns": 1 },
+        { "seq": 2, "runsOffBat": 0, "extraType": "WIDE", "extraRuns": 1 },
+        { "seq": 3, "runsOffBat": 0, "extraType": "BYE", "extraRuns": 2 }
+      ],
+      "expected": { "totalRuns": 8, "legalBalls": 1, "extrasTotal": 4, "nextBallIsFreeHit": false }
+    },
+    {
+      "id": "SC-03-nrr-all-out-full-quota",
+      "description": "Team bowled out in 15 of 20 overs counts as full 20 overs for NRR.",
+      "maxOversPerInnings": 20,
+      "teamBatting": { "runs": 120, "legalBalls": 120, "allOut": false },
+      "teamBowling": { "runs": 100, "legalBalls": 90, "allOut": true },
+      "expectedNrr": 1.0
+    }
+  ]
+}

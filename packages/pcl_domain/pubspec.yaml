@@ -1,0 +1,11 @@
+name: pcl_domain
+description: Shared immutable DTO models and read-only contracts for PCL Android apps (no scoring authority).
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.8.0
+
+dev_dependencies:
+  test: ^1.25.0
+  lints: ^5.0.0

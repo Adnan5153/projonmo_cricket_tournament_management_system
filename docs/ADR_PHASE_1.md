@@ -1,10 +1,12 @@
 # PCL — Phase 1 Architecture Decision Record (ADR)
 
-**Status:** Proposed — **Awaiting Product-Owner Approval**  
-**Date:** 2026-12-25  
-**Scope:** Conflict resolutions (`C-01`–`C-07`), open TBD technology selections, monorepo layout, and Git/GitHub foundation prior to **Phase 2 (PostgreSQL Schema & Migrations)**.
+**Status:** Approved (All 5 Phase 1 exit-gate decisions approved — 2026-12-26)  
+**Date:** 2026-12-26  
+**Scope:** Conflict resolutions (`C-01`–`C-07`), approved Phase 1 technology selections, monorepo layout, and Git/GitHub foundation prior to **Phase 2 (PostgreSQL Schema & Migrations)**.
 
-> Per `AGENTS.md` and `SOURCE_OF_TRUTH (1).md`, no recommendation below becomes an official project decision until approved by the product owner.
+> All 5 Phase 1 exit-gate decisions — **C-01–C-07**, **ORM (Prisma)**, **Auth (Self-hosted NestJS JWT + Argon2id + rotating refresh tokens)**, **WebSockets (`@nestjs/platform-socket.io`)**, **Flutter State & Android App IDs (Riverpod + `com.pcl.{superadmin,tournamentadmin,spectator}`)**, and **PostgreSQL Target (Supabase managed PostgreSQL host only)** — were **approved by the product owner on 2026-12-26**.
+>
+> **Boundary constraint:** Supabase is approved **solely as the managed PostgreSQL database host** accessed exclusively by the NestJS backend via Prisma (`DATABASE_URL`). Flutter apps must **never** connect directly to Supabase/PostgreSQL, and authentication remains **Self-hosted NestJS Auth** (not Supabase Auth) unless separately changed.
 
 ---
 
@@ -12,13 +14,13 @@
 
 | ID | Conflict Summary | Evidence Checked | Recommended Resolution | Status |
 |---|---|---|---|---|
-| **C-01** | **Tournament Admin bottom nav** differs between SoT and Stitch. | `SOURCE_OF_TRUTH (1).md` §3 specifies `Dashboard / Matches / Teams / More`. `reference/.../admin_dashboard/code.html` shows `Dashboard / Tournaments / Profile`. | Adopt SoT 4-tab nav (`Dashboard / Matches / Teams / More`) with a persistent **Tournament Switcher** in the header/app bar and Profile inside `More`. | **Proposed** |
-| **C-02** | **Super Admin bottom nav** differs between SoT and Stitch. | `SOURCE_OF_TRUTH (1).md` §3 specifies `Overview / Tournaments / Admins / More`. `reference/.../super_admin_dashboard/code.html` shows `Home / Leagues / Admins / Logs / Settings`. | Adopt SoT 4-tab nav (`Overview / Tournaments / Admins / More`), placing **Activity Logs** and **Platform Settings** inside `More`. (Alternative: 5-tab nav if Logs needs top-level priority.) | **Proposed** |
-| **C-03** | **Tournament creation scope** appears in both Admin and Super Admin Stitch screens. | `SOURCE_OF_TRUTH (1).md` §2.1–2.2 limits tournament creation to Super Admin. Stitch has `create_tournament` (6-step Admin wizard) AND `super_admin_create_edit_tournament` (shorter form + admin assignment). | Enforce **Super Admin only** on the backend and UI. Reuse the richer 6-step wizard UX (`Info → Brand → Format → Rules → Groups → Review`) inside the Super Admin app, adding the **Assign Admins** step before Review. | **Proposed** |
-| **C-04** | **Player transfer screen** vs. out-of-scope marketplace. | `SOURCE_OF_TRUTH (1).md` §20 excludes "Player transfer marketplace". Stitch `player_transfer` is actually an **admin-only mid-season squad reassignment** with committee note, squad-cap check, and note that past stats stay with the original team. | Keep any **transfer marketplace** strictly **out of scope**. Treat **admin-only intra-tournament roster reassignment** as a **deferred v1.1 optional feature** (keep `team_players` schema ready with effective dates/status so it can be added without breaking history). | **Proposed** |
-| **C-05** | **Offline scoring / sync states** vs. deferred requirement. | `SOURCE_OF_TRUTH (1).md` §22 defers offline scoring/sync. Stitch `global_empty_offline_sync_states` bundles required empty/skeleton/reconnect states alongside "Offline Scoring · 4 balls saved locally". | Build **loading skeletons, empty states, and network disconnect/retry banners** in v1. Defer **offline scoring queue & conflict sync**; include an `idempotency_key` column on `deliveries` in Phase 2 so safe offline/retry support is future-proof. | **Proposed** |
-| **C-06** | **Platform wording** (`Android and iOS` vs. Android only). | `SOURCE_OF_TRUTH (1).md` §21 confirms **Android only** for initial delivery; `pcl_design_system.md` mentions "Android and iOS". | Keep **Android** as the sole confirmed release & QA target. Update the design-system header text only after approval (Flutter remains cross-platform capable if iOS is approved later). | **Proposed** |
-| **C-07** | **Document numbering & phrasing drift** across the 3 SoT docs. | `SOURCE_OF_TRUTH (1).md`: duplicate `## 21.` and line 564 "one unified application". `TECHNICAL_ARCHITECTURE (1).md`: duplicate `## 6.`, misplaced `4.2–4.4` and `9.1–9.5`. `DEVELOPMENT_PROGRESS (1).md` §6 leaves core stack as "Open" despite §11 approval. | Standardize section numbering, replace "one unified application" with "one unified platform (three separate Android apps)", sync `DEVELOPMENT_PROGRESS (1).md` §6 with §11, and optionally normalize ` (1)` filenames once approved. | **Proposed** |
+| **C-01** | **Tournament Admin bottom nav** differs between SoT and Stitch. | `SOURCE_OF_TRUTH (1).md` §3 specifies `Dashboard / Matches / Teams / More`. `reference/.../admin_dashboard/code.html` shows `Dashboard / Tournaments / Profile`. | Adopt SoT 4-tab nav (`Dashboard / Matches / Teams / More`) with a persistent **Tournament Switcher** in the header/app bar and Profile inside `More`. | **Approved (2026-12-26)** |
+| **C-02** | **Super Admin bottom nav** differs between SoT and Stitch. | `SOURCE_OF_TRUTH (1).md` §3 specifies `Overview / Tournaments / Admins / More`. `reference/.../super_admin_dashboard/code.html` shows `Home / Leagues / Admins / Logs / Settings`. | Adopt SoT 4-tab nav (`Overview / Tournaments / Admins / More`), placing **Activity Logs** and **Platform Settings** inside `More`. (Alternative: 5-tab nav if Logs needs top-level priority.) | **Approved (2026-12-26)** |
+| **C-03** | **Tournament creation scope** appears in both Admin and Super Admin Stitch screens. | `SOURCE_OF_TRUTH (1).md` §2.1–2.2 limits tournament creation to Super Admin. Stitch has `create_tournament` (6-step Admin wizard) AND `super_admin_create_edit_tournament` (shorter form + admin assignment). | Enforce **Super Admin only** on the backend and UI. Reuse the richer 6-step wizard UX (`Info → Brand → Format → Rules → Groups → Review`) inside the Super Admin app, adding the **Assign Admins** step before Review. | **Approved (2026-12-26)** |
+| **C-04** | **Player transfer screen** vs. out-of-scope marketplace. | `SOURCE_OF_TRUTH (1).md` §20 excludes "Player transfer marketplace". Stitch `player_transfer` is actually an **admin-only mid-season squad reassignment** with committee note, squad-cap check, and note that past stats stay with the original team. | Keep any **transfer marketplace** strictly **out of scope**. Treat **admin-only intra-tournament roster reassignment** as a **deferred v1.1 optional feature** (keep `team_players` schema ready with effective dates/status so it can be added without breaking history). | **Approved (2026-12-26)** |
+| **C-05** | **Offline scoring / sync states** vs. deferred requirement. | `SOURCE_OF_TRUTH (1).md` §22 defers offline scoring/sync. Stitch `global_empty_offline_sync_states` bundles required empty/skeleton/reconnect states alongside "Offline Scoring · 4 balls saved locally". | Build **loading skeletons, empty states, and network disconnect/retry banners** in v1. Defer **offline scoring queue & conflict sync**; include an `idempotency_key` column on `deliveries` in Phase 2 so safe offline/retry support is future-proof. | **Approved (2026-12-26)** |
+| **C-06** | **Platform wording** (`Android and iOS` vs. Android only). | `SOURCE_OF_TRUTH (1).md` §21 confirms **Android only** for initial delivery; `pcl_design_system.md` mentions "Android and iOS". | Keep **Android** as the sole confirmed release & QA target. Update the design-system header text only after approval (Flutter remains cross-platform capable if iOS is approved later). | **Approved (2026-12-26)** |
+| **C-07** | **Document numbering & phrasing drift** across the 3 SoT docs. | `SOURCE_OF_TRUTH (1).md`: duplicate `## 21.` and line 564 "one unified application". `TECHNICAL_ARCHITECTURE (1).md`: duplicate `## 6.`, misplaced `4.2–4.4` and `9.1–9.5`. `DEVELOPMENT_PROGRESS (1).md` §6 leaves core stack as "Open" despite §11 approval. | Standardize section numbering, replace "one unified application" with "one unified platform (three separate Android apps)", sync `DEVELOPMENT_PROGRESS (1).md` §6 with §11, and preserve ` (1)` filenames until a separate rename is requested. | **Approved (2026-12-26)** |
 
 ---
 
@@ -26,7 +28,7 @@
 
 Core stack already **APPROVED** (unchanged): **Flutter + Dart** (3 Android apps) · **NestJS + Node.js + TypeScript** · **PostgreSQL** · **WebSockets**.
 
-### 1. ORM / Database Access & Migrations (`TBD`)
+### 1. ORM / Database Access & Migrations (**Approved: Prisma — 2026-12-26**)
 
 | Option | Pros | Cons |
 |---|---|---|
@@ -36,7 +38,7 @@ Core stack already **APPROVED** (unchanged): **Flutter + Dart** (3 Android apps)
 
 **Recommendation:** **Prisma** with explicit PostgreSQL `CHECK` / partial unique constraints added in SQL migrations where required (especially for scoring `deliveries` and tournament scoping). **Alternative:** Approve **Drizzle ORM** if the team prefers direct SQL-first control.
 
-### 2. Authentication & Session Strategy (`TBD`)
+### 2. Authentication & Session Strategy (**Approved: Self-hosted NestJS Auth — 2026-12-26**)
 
 | Option | Pros | Cons |
 |---|---|---|
@@ -45,7 +47,7 @@ Core stack already **APPROVED** (unchanged): **Flutter + Dart** (3 Android apps)
 
 **Recommendation:** **Self-hosted NestJS Auth** using `argon2` (`argon2id`) password hashing, 15-minute signed JWT access tokens, hashed rotating refresh tokens in PostgreSQL, strict rate limiting, and immediate session revocation on admin deactivation.
 
-### 3. WebSocket Adapter & Real-Time Layer (`TBD`)
+### 3. WebSocket Adapter & Real-Time Layer (**Approved: Socket.IO — 2026-12-26**)
 
 | Option | Pros | Cons |
 |---|---|---|
@@ -54,7 +56,7 @@ Core stack already **APPROVED** (unchanged): **Flutter + Dart** (3 Android apps)
 
 **Recommendation:** **`@nestjs/platform-socket.io`** with event envelopes defined in `docs/DOMAIN_RULES.md` (`eventId`, `sequenceNo`, `occurredAt`) and REST snapshot reconciliation on reconnect.
 
-### 4. Flutter State Management (`TBD`)
+### 4. Flutter State Management (**Approved: Riverpod — 2026-12-26**)
 
 | Option | Pros | Cons |
 |---|---|---|
@@ -67,7 +69,7 @@ Core stack already **APPROVED** (unchanged): **Flutter + Dart** (3 Android apps)
 
 | Layer | Leading Recommendation to Evaluate | When Needed |
 |---|---|---|
-| **Hosting + Managed PostgreSQL** | Cloud Run (or Railway/Render) + Cloud SQL / Neon / RDS PostgreSQL (automated daily backups + staging/prod split) | Phase 2 / 3 |
+| **Hosting + Managed PostgreSQL** | **PostgreSQL host approved (2026-12-26):** **Supabase** (managed PostgreSQL only; NestJS/Prisma sole connector; Flutter never connects directly). **API hosting approved (2026-12-29):** **Railway** (persistent NestJS + Socket.IO WebSockets + HTTPS domain; `Dockerfile.api` + `railway.json`). | Phase 2 (DB) / Phase 3 (API) |
 | **File / Media Storage** | Cloudflare R2 or Google Cloud Storage (S3-compatible signed uploads, CDN delivery for team/player images) | Phase 5 |
 | **Live Streaming & Replays** | Mux or Cloudflare Stream (managed ingest, HLS adaptive playback, automatic VOD replay recording) | Phase 11 |
 | **Push Notifications** | Firebase Cloud Messaging (FCM) using **topic subscriptions** (`match_{id}`, `tournament_{id}`) so spectators never need accounts | Phase 11 |
@@ -94,9 +96,9 @@ PCL/
 ├── docs/                            # Engineering rules, Phase 0 guide & Phase 1 ADR
 ├── scripts/                         # Verification scripts (check-env.mjs)
 ├── apps/                            # [Phase 8–10] 3 independent Flutter Android apps
-│   ├── super_admin/                 # Proposed applicationId: com.pcl.superadmin (TBD)
-│   ├── tournament_admin/            # Proposed applicationId: com.pcl.tournamentadmin (TBD)
-│   └── spectator/                   # Proposed applicationId: com.pcl.spectator (TBD)
+│   ├── super_admin/                 # Approved applicationId: com.pcl.superadmin
+│   ├── tournament_admin/            # Approved applicationId: com.pcl.tournamentadmin
+│   └── spectator/                   # Approved applicationId: com.pcl.spectator
 ├── packages/                        # [Phase 8] Shared Dart packages (Dart pub workspaces / Melos)
 │   ├── pcl_design_system/           # Modern Sports Hybrid tokens, themes, widgets
 │   ├── pcl_localization/            # EN + BN centralized ARB localization
@@ -123,12 +125,10 @@ PCL/
 
 ---
 
-## Part E — Phase 2 Exit/Entry Gate (Approvals Needed Before Coding)
+## Part E — Phase 2 Exit/Entry Gate Status
 
-Reply to approve or adjust these 5 items to unlock **Phase 2 (PostgreSQL Schema & Migrations)**:
-
-1. **Conflicts `C-01`–`C-07`:** Approve proposed resolutions above (or specify overrides, e.g., 5-tab Super Admin nav).
-2. **ORM:** Prisma *(recommended)* / Drizzle ORM / TypeORM.
-3. **Auth & WebSockets:** Self-hosted JWT + Argon2id + rotating refresh tokens & Socket.IO *(recommended)* / alternatives.
-4. **Flutter State & Android App IDs:** Riverpod + `com.pcl.{superadmin,tournamentadmin,spectator}` *(recommended)* / alternatives.
-5. **PostgreSQL Target for Phase 2:** Provision managed Cloud SQL / Neon / RDS or develop migrations locally via Docker/Postgres.
+1. **Conflicts `C-01`–`C-07`:** **Approved (2026-12-26)** — proposed resolutions accepted.
+2. **ORM:** **Approved (2026-12-26)** — **Prisma** (with explicit PostgreSQL `CHECK` / partial unique constraints in SQL migrations).
+3. **Auth & WebSockets:** **Approved (2026-12-26)** — **Self-hosted NestJS Auth** (`argon2id` + 15-min JWT + hashed rotating refresh tokens) & **`@nestjs/platform-socket.io`**.
+4. **Flutter State & Android App IDs:** **Approved (2026-12-26)** — **Riverpod** (+ `go_router`) & `com.pcl.{superadmin,tournamentadmin,spectator}`.
+5. **PostgreSQL Target for Phase 2:** **Approved (2026-12-26)** — **Supabase (managed PostgreSQL host only)**. Connect exclusively from NestJS via Prisma (`DATABASE_URL` + connection pooling `DIRECT_URL` for migrations); keep Auth self-hosted in NestJS and never expose Supabase DB credentials to Flutter.

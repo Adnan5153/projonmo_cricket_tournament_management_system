@@ -70,3 +70,13 @@ Before coding any feature, explicitly confirm:
 4. Authorization scope (public / assigned tournament admin + permission / super admin).
 5. Required unit, integration, and security tests.
 6. Documentation updates needed.
+
+## 8. Antigravity Modular Rules & Specialized Skills
+
+Project-scoped Antigravity customizations live under `.agents/`:
+
+- **Rules (`.agents/rules/`):** `security-rules.md` (`always_on`), plus `model_decision` rules for `project-overview.md`, `architecture-rules.md`, `coding-standards.md`, and `testing-rules.md`.
+- **Skills (`.agents/skills/`):** `pcl-flutter-engineering`, `pcl-nestjs-backend`, `pcl-postgresql-database`, `pcl-cricket-scoring-domain`, `pcl-stitch-to-flutter`, `pcl-api-realtime-integration`, `pcl-security-engineering`, `pcl-testing-qa`, and `pcl-devops-infrastructure`.
+
+Verify integrity with `node scripts/verify-agent-setup.mjs`.
+

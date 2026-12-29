@@ -1,6 +1,6 @@
 # `packages/` — Shared Dart Packages
 
-> **Status:** Planned (Phase 8). Not yet scaffolded.
+> **Status:** **Phase 8 Implemented** (4 shared Dart packages analyzed with zero issues; unit tests passing on `pcl_domain` & `pcl_api_client`).
 
 | Package (Planned) | Responsibility |
 |---|---|

@@ -1,0 +1,16 @@
+name: pcl_api_client
+description: Typed REST and Socket.IO client for PCL NestJS backend with token refresh, event deduplication, and gap detection.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.8.0
+
+dependencies:
+  http: ^1.2.2
+  pcl_domain:
+    path: ../pcl_domain
+
+dev_dependencies:
+  test: ^1.25.0
+  lints: ^5.0.0

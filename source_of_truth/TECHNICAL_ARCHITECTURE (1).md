@@ -60,10 +60,11 @@ actual implementation. Do not guess.
   Backend runtime/framework      NestJS on Node.js              Approved; implementation to verify
   Backend language               TypeScript                     Approved; implementation to verify
   Database                       PostgreSQL                     Approved; implementation to verify
-  ORM/data access                TBD                            Select and document
-  Authentication implementation  TBD                            Select and document
-  Real-time transport            WebSockets                     Approved; implementation to verify
-  WebSocket library/adapter      TBD                            Select and document
+  ORM/data access                Prisma                          Approved (2026-12-26); SQL constraints in migrations; not yet scaffolded
+  Authentication implementation  Self-hosted NestJS (Argon2id + JWT + rotating refresh tokens)   Approved (2026-12-26); not yet implemented
+  Real-time transport            WebSockets                      Approved; not yet implemented
+  WebSocket library/adapter      Socket.IO (`@nestjs/platform-socket.io`)   Approved (2026-12-26); not yet implemented
+  Flutter state / routing        Riverpod + `go_router`          Approved (2026-12-26); not yet scaffolded
   File/media storage             TBD                            Select provider
   Live streaming provider        TBD                            Select provider
   Push notification provider     TBD                            Select provider
@@ -107,7 +108,7 @@ microphone. - Display loading, empty, error, and offline states.
 The client is not the authority for permissions, final scores, or
 trusted statistics.
 
-### 4.2 Backend/API layer
+### 5.2 Backend/API layer
 
 Responsibilities: - Authenticate administrators. - Authorize every
 protected operation. - Enforce tournament assignment and permissions. -
@@ -116,7 +117,7 @@ Run match and scoring business logic. - Persist authoritative records. -
 Publish real-time updates. - Trigger notification and media workflows. -
 Record important administrative changes.
 
-### 4.3 Data layer
+### 5.3 Data layer
 
 Responsibilities: - Persist application entities and relationships. -
 Enforce uniqueness and referential integrity. - Support reliable
@@ -124,7 +125,7 @@ transactions for scoring operations. - Store timestamps and audit
 information. - Isolate data by tournament. - Support efficient queries
 for live matches, fixtures, scorecards, and statistics.
 
-### 4.4 External service integrations
+### 5.4 External service integrations
 
 Provider-backed capabilities may include: - Authentication. - Real-time
 messaging. - Push notifications. - Image and file storage. - Live video
@@ -158,7 +159,7 @@ codebase uses folders, packages, services, or another structure.
   Localization        English and Bangla resources
   Media               Images, logos, profile photos, recordings
 
-## 6. Data model --- logical entities
+## 7. Data model --- logical entities
 
 The following is a logical starting point, not a final database schema.
 Confirm fields, constraints, and normalization against the chosen
@@ -271,7 +272,7 @@ important changes. 8. Return a safe result without exposing secrets.
 The scoring engine must be the single source of truth for match
 calculations.
 
-### 9.1 Delivery event
+### 10.1 Delivery event
 
 Each delivery should be stored as an ordered, uniquely identified event
 with enough information to calculate: - Batter and bowler. - Runs off
@@ -283,7 +284,7 @@ where appropriate.
 The exact event schema must be aligned with the cricket rules supported
 by PCL.
 
-### 9.2 Derived match state
+### 10.2 Derived match state
 
 The engine calculates: - Innings total. - Wickets. - Legal balls and
 overs. - Extras breakdown. - Batter figures. - Bowler figures. - Current
@@ -291,7 +292,7 @@ batting pair. - Current bowler. - Fall of wickets. - Run rate and
 required run rate where applicable. - Innings completion and match
 progression.
 
-### 9.3 Corrections
+### 10.3 Corrections
 
 A correction must update the authoritative event history and trigger
 deterministic recalculation of all dependent state. Avoid updating only
@@ -300,14 +301,14 @@ the visible total while leaving scorecards or statistics stale.
 Use transactions or an equivalent consistency mechanism so a delivery
 cannot be partially saved.
 
-### 9.4 Manual score updates
+### 10.4 Manual score updates
 
 Define how manual adjustments relate to delivery history. They must be
 clearly identified, authorized, auditable, and reflected consistently.
 Do not silently fabricate ball events to make a manual total appear
 ball-by-ball complete.
 
-### 9.5 Cricket rules
+### 10.5 Cricket rules
 
 The scoring engine must use the match's configured rules. Detailed edge
 cases---such as dismissal eligibility on each extra, strike changes,
@@ -536,4 +537,10 @@ Approval of this stack does not imply that the backend, database, or real-time f
 | Backend API | NestJS / Node.js / TypeScript | Approved |
 | Database | PostgreSQL | Approved |
 | Real-time transport | WebSockets | Approved |
+| ORM / Migrations | Prisma (+ explicit SQL `CHECK` / partial unique constraints) | Approved (2026-12-26) |
+| Authentication | Self-hosted NestJS (`argon2id` + 15m JWT + rotating refresh tokens) | Approved (2026-12-26) |
+| WebSocket adapter | `@nestjs/platform-socket.io` | Approved (2026-12-26) |
+| Flutter state / routing | Riverpod (`flutter_riverpod`) + `go_router` | Approved (2026-12-26) |
+| Android `applicationId`s | `com.pcl.superadmin`, `com.pcl.tournamentadmin`, `com.pcl.spectator` | Approved (2026-12-26) |
+| PostgreSQL hosting target | Supabase (managed PostgreSQL only; backend/Prisma sole connector) | Approved (2026-12-26) |
 

@@ -1,0 +1,31 @@
+name: Backend CI (NestJS + Prisma)
+
+on:
+  push:
+    branches: [main]
+    paths: ['backend/api/**', 'database/**', '.github/workflows/backend-ci.yml']
+  pull_request:
+    paths: ['backend/api/**', 'database/**', '.github/workflows/backend-ci.yml']
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend/api
+    env:
+      DATABASE_URL: postgresql://ci:ci@localhost:5432/pcl_ci
+      DIRECT_URL: postgresql://ci:ci@localhost:5432/pcl_ci
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: backend/api/package-lock.json
+      - run: npm ci
+      - run: npm run prisma:validate
+      - run: npm run prisma:generate
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm test

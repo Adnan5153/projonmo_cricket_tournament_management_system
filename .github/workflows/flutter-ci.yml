@@ -1,0 +1,41 @@
+name: Flutter CI (Shared Packages & 3 Android Apps)
+
+on:
+  push:
+    branches: [main]
+    paths: ['packages/**', 'apps/**', '.github/workflows/flutter-ci.yml']
+  pull_request:
+    paths: ['packages/**', 'apps/**', '.github/workflows/flutter-ci.yml']
+
+jobs:
+  packages:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - name: pcl_domain
+        run: cd packages/pcl_domain && dart pub get && dart analyze && dart test
+      - name: pcl_api_client
+        run: cd packages/pcl_api_client && dart pub get && dart analyze && dart test
+      - name: pcl_localization
+        run: cd packages/pcl_localization && flutter pub get && flutter analyze
+      - name: pcl_design_system
+        run: cd packages/pcl_design_system && flutter pub get && flutter analyze
+
+  apps:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [super_admin, tournament_admin, spectator]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - name: Analyze and test ${{ matrix.app }}
+        run: cd apps/${{ matrix.app }} && flutter pub get && flutter analyze && flutter test
+      - name: Build debug APK (${{ matrix.app }})
+        run: cd apps/${{ matrix.app }} && flutter build apk --debug

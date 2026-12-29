@@ -78,9 +78,9 @@ Track the three deliverables separately. Shared backend services may support all
 
 | App | Audience | Technology | Required access | Build/package identity |
 |---|---|---|---|---|
-| PCL Super Admin | Platform administrators | Flutter / Dart | Authenticated Super Admin | TBD — verify Android application ID |
-| PCL Tournament Admin | Assigned tournament administrators | Flutter / Dart | Authenticated, permission-scoped admin | TBD — verify Android application ID |
-| PCL Spectator | Public spectators | Flutter / Dart | Public read-only; no required account | TBD — verify Android application ID |
+| PCL Super Admin | Platform administrators | Flutter / Dart | Authenticated Super Admin | `com.pcl.superadmin` (approved; not yet scaffolded) |
+| PCL Tournament Admin | Assigned tournament administrators | Flutter / Dart | Authenticated, permission-scoped admin | `com.pcl.tournamentadmin` (approved; not yet scaffolded) |
+| PCL Spectator | Public spectators | Flutter / Dart | Public read-only; no required account | `com.pcl.spectator` (approved; not yet scaffolded) |
 
 ## 4. Overall feature tracker
 
@@ -94,27 +94,27 @@ evidence.
   PCL-001        Project           App builds and launches   Not started    
                  foundation        on target platforms                      
 
-  PCL-002        Design system     Shared components,        Not started    
+  PCL-002        Design system     Shared components,        In progress    `packages/pcl_design_system` created (Modern Sports Hybrid tokens, Light/Dark ThemeData, reusable widgets; analyze clean)
                                    tokens, typography,                      
                                    spacing                                  
 
   PCL-003        Responsive UI     Layouts work on supported Not started    
                                    mobile sizes                             
 
-  PCL-004        Light and dark    Both themes work          Not started    
+  PCL-004        Light and dark    Both themes work          In progress    Light & Dark themes in `pcl_design_system` + toggle wired in `apps/super_admin`
                  themes            consistently                             
 
-  PCL-005        English           User-facing English       Not started    
+  PCL-005        English           User-facing English       In progress    Centralized in `packages/pcl_localization` (Super Admin wired; Tournament Admin & Spectator pending)
                  localization      strings centralized                      
 
-  PCL-006        Bangla            User-facing Bangla        Not started    
+  PCL-006        Bangla            User-facing Bangla        In progress    Centralized in `packages/pcl_localization` + Bangla switch widget test passing in Super Admin
                  localization      strings centralized and                  
                                    verified                                 
 
-  PCL-007        Spectator home    Public tournament and     Not started    
+  PCL-007        Spectator home    Public tournament and     In progress    `apps/spectator` (`com.pcl.spectator`) account-free Home screen showing featured tournaments & live matches; live API/APK pending
                                    match discovery                          
 
-  PCL-008        Spectator         Home, Matches,            Not started    
+  PCL-008        Spectator         Home, Matches,            In progress    Approved 5-tab `NavigationBar` (`Home / Matches / Tournaments / Stats / More`) verified by widget test (zero login/admin controls)
                  navigation        Tournaments, Stats, More                 
 
   PCL-009        Tournament        List and detail views for Not started    
@@ -141,87 +141,87 @@ evidence.
   PCL-016        Tournament        Standings and performance Not started    
                  statistics        leaders                                  
 
-  PCL-017        Admin             Secure Super Admin and    Not started    
+  PCL-017        Admin             Secure Super Admin and    In progress    Phase 4 AuthModule implemented (Argon2id, 15m JWT, rotating refresh tokens + reuse detection); live DB E2E pending
                  authentication    Tournament Admin login                   
 
-  PCL-018        Role-based access Server-enforced roles and Not started    
+  PCL-018        Role-based access Server-enforced roles and In progress    Global JwtAuthGuard + RolesGuard + TournamentPermissionGuard + AuditModule implemented; live DB E2E pending
                                    permissions                              
 
-  PCL-019        Super Admin       Platform-wide overview    Not started    
+  PCL-019        Super Admin       Platform-wide overview    In progress    `apps/super_admin` (`com.pcl.superadmin`) implemented with 4-tab nav, 6-step wizard, admin/permission UI & audit view; APK/E2E pending
                  dashboard         and controls                             
 
-  PCL-020        Tournament        Create, edit, publish,    Not started    
+  PCL-020        Tournament        Create, edit, publish,    In progress    Phase 5 TournamentsModule (Super Admin create/publish/archive, scoped reads, audited updates); live DB E2E pending
                  management        archive tournaments                      
 
-  PCL-021        Admin assignment  Assign admins to one or   Not started    
+  PCL-021        Admin assignment  Assign admins to one or   In progress    Backend `PUT .../admins/:userId` + Super Admin permission sheet implemented; live DB E2E pending
                                    more tournaments                         
 
-  PCL-022        Admin permissions Configure permissions per Not started    
+  PCL-022        Admin permissions Configure permissions per In progress    14 granular permissions catalog + guard + Super Admin checkbox sheet; live DB E2E pending
                                    tournament assignment                    
 
-  PCL-023        Tournament Admin  Assigned tournament       Not started    
+  PCL-023        Tournament Admin  Assigned tournament       In progress    `apps/tournament_admin` (`com.pcl.tournamentadmin`) implemented with 4-tab nav, persistent Tournament Switcher, Teams/Matches/Scoring pad UI; full dialog-to-API & APK pending
                  dashboard         operational overview                     
 
-  PCL-024        Team management   Create and edit           Not started    
+  PCL-024        Team management   Create and edit           In progress    Phase 5 TeamsModule (tournament-scoped teams & soft-deactivated rosters); live DB E2E pending
                                    tournament teams                         
 
-  PCL-025        Player management Create and edit player    Not started    
+  PCL-025        Player management Create and edit player    In progress    Phase 5 TeamsModule reusable Player profiles + active roster uniqueness checks; live DB E2E pending
                                    profiles and rosters                     
 
-  PCL-026        Groups and stages Create groups and         Not started    
+  PCL-026        Groups and stages Create groups and         In progress    Phase 5 GroupsModule with composite tournament ownership checks; live DB E2E pending
                                    tournament stages                        
 
-  PCL-027        Manual            Select teams advancing to Not started    
+  PCL-027        Manual            Select teams advancing to In progress    Phase 5 audited manual qualification endpoint (no auto-qualification); live DB E2E pending
                  qualification     knockout stages                          
 
-  PCL-028        Fixture           Create and edit match     Not started    
+  PCL-028        Fixture           Create and edit match     In progress    Phase 5 FixturesModule (distinct team check, cross-tournament validation); live DB E2E pending
                  management        fixtures                                 
 
-  PCL-029        Match setup       Team selection, toss,     Not started    
+  PCL-029        Match setup       Team selection, toss,     In progress    Phase 5 Playing XI, toss & strict startMatch pre-scoring gate creating Innings #1; live DB E2E pending
                                    openers, opening bowler                  
 
   PCL-030        Match             Custom overs and          Not started    
                  configuration     match-specific rules                     
 
-  PCL-031        Ball-by-ball      Record supported delivery Not started    
+  PCL-031        Ball-by-ball      Record supported delivery In progress    Phase 6 pure deterministic scoring engine + transactional delivery recording with idempotency_key; live DB E2E pending
                  scoring           events accurately                        
 
-  PCL-032        Manual score      Authorized and auditable  Not started    
+  PCL-032        Manual score      Authorized and auditable  In progress    Phase 6 separate manual_score_adjustments table & audited endpoint (never fabricates balls); live DB E2E pending
                  updates           score adjustments                        
 
-  PCL-033        Wicket management Dismissal details and     Not started    
+  PCL-033        Wicket management Dismissal details and     In progress    Phase 6 wicket eligibility rules, bowler credit, FOW, retired hurt/out handled in scoring-engine.ts; live DB E2E pending
                                    batter replacement                       
 
-  PCL-034        Delivery          Edit past deliveries and  Not started    
+  PCL-034        Delivery          Edit past deliveries and  In progress    Phase 6 PATCH delivery triggers full deterministic replay, innings/PMP rebuild & audit event; live DB E2E pending
                  correction        recalculate state                        
 
   PCL-035        Voice commentary  Bangla/English            Not started    
                                    speech-to-editable-text                  
                                    workflow                                 
 
-  PCL-036        Match             Result and Player of the  Not started    
+  PCL-036        Match             Result and Player of the  In progress    Phase 6 finalizeMatch (runs/wickets/Super Over/tie/NR/walkover, POTM, audited); live DB E2E pending
                  finalization      Match                                    
 
-  PCL-037        Statistics        Update derived            Not started    
+  PCL-037        Statistics        Update derived            In progress    Phase 6 NRR (all-out full-quota rule), batting avg/SR, economy, standings & leaderboards API; live DB E2E pending
                  calculation       player/team/tournament                   
                                    stats                                    
 
-  PCL-038        Real-time         Live updates reach        Not started    
+  PCL-038        Real-time         Live updates reach        In progress    Phase 7 Socket.IO /live gateway, post-commit envelopes (eventId/sequenceNo/occurredAt), public-only rooms & snapshot ack; Flutter client E2E pending
                  synchronization   connected clients                        
 
-  PCL-039        Notifications     Match and tournament      Not started    
+  PCL-039        Notifications     Match and tournament      In progress    Phase 11 NotificationsModule (provider port, dedupeKey, account-free topic subscriptions); push vendor (FCM) TBD/unconfigured
                                    event notifications                      
 
-  PCL-040        Live broadcasting Admin can start and end a Not started    
+  PCL-040        Live broadcasting Admin can start and end a In progress    Phase 11 BroadcastsModule (provider port, audit, WS broadcast.status_changed); streaming vendor TBD/unconfigured (no active ingest claimed)
                                    match stream                             
 
-  PCL-041        Replay management Completed stream replay   Not started    
+  PCL-041        Replay management Completed stream replay   In progress    Phase 11 replay metadata endpoints scoped to broadcast/match; media storage/recording vendor TBD/unconfigured
                                    is available                             
 
-  PCL-042        Data persistence  Core records persist      Not started    
+  PCL-042        Data persistence  Core records persist      In progress    Supabase `pcl-dev` schema applied (29 tables, 17 enums, 19 CHECKs, 4 partial unique indexes); NestJS tests pending
                                    reliably                                 
 
-  PCL-043        Data isolation    Tournament data is        Not started    
+  PCL-043        Data isolation    Tournament data is        In progress    Composite `(id, tournament_id)` FKs + RLS enabled (no public policies) on all 29 tables; API tests pending
                                    properly scoped                          
 
   PCL-044        Security testing  Unauthorized access and   Not started    
@@ -352,17 +352,19 @@ Keep this list current. Do not treat an unresolved item as implemented.
   -----------------------------------------------------------------------
   Dependency / decision   Status                  Owner / next action
   ----------------------- ----------------------- -----------------------
-  Confirm app framework   Open                    Inspect project files
+  Confirm app framework   Approved                Flutter / Dart (3.44.4 / 3.12.2 verified locally; apps not yet scaffolded)
   and language                                    
 
-  Confirm backend and     Open                    Inspect project files
+  Confirm backend and     Approved                NestJS / Node.js / TypeScript + PostgreSQL + Prisma ORM (Node v24.18.1 verified; Postgres not yet provisioned)
   database                                        
 
-  Confirm admin           Open                    Identify or select
-  authentication                                  provider
+  Confirm admin           Approved                Self-hosted NestJS Auth (`argon2id` + JWT + rotating refresh tokens); not yet implemented
+  authentication                                  
 
-  Confirm real-time       Open                    Inspect or select
-  update mechanism                                provider
+  Confirm real-time       Approved                WebSockets via `@nestjs/platform-socket.io`; not yet implemented
+  update mechanism                                
+
+  PostgreSQL target       Approved                Supabase managed PostgreSQL host only (NestJS/Prisma sole connector); awaiting project sign-in/connection for Phase 2
 
   Confirm media storage   Open                    Select based on
                                                   requirements
@@ -466,4 +468,5 @@ These choices are architecture decisions, not implementation-completion claims. 
 | Date | Change | Reason |
 |---|---|---|
 | 2026-12-25 | Recorded approved stack: Flutter/Dart + NestJS/Node.js/TypeScript + PostgreSQL + WebSockets. | Product-owner technology decision. |
+| 2026-12-26 | **Phase 12 complete (QA, CI/CD & Release Readiness):** Fixed Windows shim check in `scripts/check-env.mjs`; added safe env-only `seed-super-admin.ts`; added `.github/workflows/` (`repo-hygiene.yml`, `backend-ci.yml`, `flutter-ci.yml`); added canonical `tests/scoring-fixtures.json`; added `docs/PHASE_12_RELEASE_CHECKLIST.md`. All Phases 0–12 code foundations complete; live DB E2E, APK signing, and TBD vendor selections remain pre-production gates. | Product-owner Phase 12 approval. |
 

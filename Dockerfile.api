@@ -1,0 +1,48 @@
+# =============================================================================
+# Projonmo Cricket League (PCL) — Shared NestJS API Production Dockerfile
+# Build context MUST be repository root (so database/prisma/schema.prisma is available).
+# =============================================================================
+
+FROM node:22-slim AS builder
+RUN apt-get update -y && apt-get install -y --no-install-recommends openssl ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# 1. Copy Prisma schema first for layer caching
+COPY database/prisma/schema.prisma ./database/prisma/schema.prisma
+
+# 2. Install backend dependencies cleanly
+COPY backend/api/package.json backend/api/package-lock.json ./backend/api/
+WORKDIR /app/backend/api
+RUN npm ci
+
+# 3. Generate Prisma client targeting the canonical schema
+RUN npx prisma generate --schema=../../database/prisma/schema.prisma
+
+# 4. Copy API source and compile TypeScript -> dist/
+COPY backend/api/tsconfig.json backend/api/tsconfig.build.json backend/api/nest-cli.json ./
+COPY backend/api/src ./src
+RUN npm run build
+
+# -----------------------------------------------------------------------------
+# Production runtime stage
+# -----------------------------------------------------------------------------
+FROM node:22-slim AS runner
+RUN apt-get update -y && apt-get install -y --no-install-recommends openssl ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+ENV NODE_ENV=production
+WORKDIR /app/backend/api
+
+COPY --from=builder /app/database/prisma/schema.prisma /app/database/prisma/schema.prisma
+COPY --from=builder /app/backend/api/package.json ./package.json
+COPY --from=builder /app/backend/api/node_modules ./node_modules
+COPY --from=builder /app/backend/api/dist ./dist
+
+RUN mkdir -p /app/backend/api/uploads/tournaments && chown -R node:node /app/backend/api/uploads
+
+USER node
+EXPOSE 3001
+
+CMD ["node", "dist/main.js"]

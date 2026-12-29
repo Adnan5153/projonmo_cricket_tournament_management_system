@@ -41,7 +41,8 @@ for (const tool of TOOLS) {
     const out = execFileSync(tool.name, tool.args, {
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'pipe'],
-      timeout: 5000,
+      timeout: 15000,
+      shell: process.platform === 'win32',
     })
       .split('\n')[0]
       .trim();
